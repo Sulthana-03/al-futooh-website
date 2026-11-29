@@ -1,0 +1,46 @@
+/* Design tokens: change colours, spacing and radius here. */
+:root {
+  --green: #0d7a3e;
+  --green-bright: #18a957;
+  --green-dark: #07391f;
+  --green-soft: #e9f7ef;
+  --ink: #10211a;
+  --muted: #50695d;
+  --line: #dcebe2;
+  --bg: #fff;
+  --bg-alt: #f3f8f5;
+  --amber: #f5b301;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 14px 34px -18px rgb(8 60 34 / .35);
+  --section: 72px;
+  --header: 102px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 8px); }
+body { margin: 0; font: 16px/1.65 var(--font-jakarta), system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.ic { width: 20px; height: 20px; flex: none; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--green); color: #fff; }
+.skip:focus { top: 12px; }
+
+@media (max-width: 700px) {
+  :root { --section: 52px; --header: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}

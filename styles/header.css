@@ -1,0 +1,103 @@
+/* Navbar: floating rounded bar. Solid white, so page content never shows through it. */
+.header { position: sticky; top: 0; z-index: 50; height: var(--header); padding-top: 10px; pointer-events: none; }
+.header__row { display: flex; align-items: center; gap: 14px; width: min(1440px, 100% - 24px); height: calc(var(--header) - 18px); margin-inline: auto; padding-inline: 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 24px -18px rgb(8 60 34 / .45); pointer-events: auto; transition: box-shadow .25s; }
+.header.is-scrolled .header__row { box-shadow: 0 16px 36px -16px rgb(8 60 34 / .45); }
+.header__logo { flex: none; }
+.header__logo img { width: 250px; }
+
+.nav { margin-inline-start: auto; }
+.nav > ul { display: flex; align-items: center; gap: 2px; }
+.nav__item { position: relative; display: flex; align-items: center; border-radius: var(--radius-sm); }
+.nav__link { padding: 13px 12px; font-size: 1.02rem; font-weight: 600; white-space: nowrap; }
+.nav__item:hover, .nav__item:has(.is-active) { background: var(--green-soft); }
+.nav__link.is-active { color: var(--green); }
+.has-menu .nav__link { padding-inline-end: 2px; }
+.nav__toggle { display: grid; place-items: center; padding-block: 10px; padding-inline: 2px 8px; border: 0; background: none; }
+.nav__toggle .ic { width: 15px; height: 15px; transition: transform .2s; }
+
+/* Dropdown */
+.menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 248px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
+.menu::before { content: ""; position: absolute; inset: -10px 0 auto; height: 10px; } /* keeps hover while moving down */
+.menu a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--radius-sm); font-size: .88rem; line-height: 1.35; white-space: nowrap; }
+.menu a:hover, .menu a:focus-visible { background: var(--green-soft); }
+.menu b { display: block; font-weight: 600; }
+.menu small { display: block; color: var(--muted); }
+.menu__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--green-soft); color: var(--green); }
+.menu__icon .ic { width: 17px; height: 17px; }
+.has-menu.is-open .menu { opacity: 1; visibility: visible; transform: none; }
+.has-menu.is-open .nav__toggle .ic { transform: rotate(180deg); }
+
+.header__castrol { display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; font-size: .94rem; font-weight: 700; color: var(--green); }
+.header__castrol:hover { border-color: var(--green-bright); }
+.header__lang { display: grid; place-items: center; flex: none; min-height: 48px; padding: 4px 20px; border: 1px solid var(--line); border-radius: 99px; font-size: .98rem; font-weight: 700; color: var(--green); }
+.header__lang:hover { border-color: var(--green-bright); background: var(--green-soft); }
+.nav__lang { display: none; }
+.burger { display: none; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+
+/* Castrol / Varta strip: full width, directly under the navbar */
+.strip { line-height: 0; direction: ltr; }
+.strip__svg { width: 100%; height: auto; }
+.strip__m { display: none; }
+
+@media (min-width: 1281px) {
+  .has-menu:hover .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; transform: none; }
+  .nav__item:nth-last-child(-n+3) .menu { inset-inline: auto 0; }
+}
+
+@media (min-width: 1281px) and (max-width: 1480px) {
+  .header__row { gap: 10px; padding-inline: 14px; }
+  .header__logo img { width: 218px; }
+  .nav__link { padding-inline: 8px; font-size: .94rem; }
+  .header__castrol { padding-inline: 12px; font-size: .86rem; }
+  .header__lang { padding-inline: 14px; }
+}
+
+@media (max-width: 1280px) {
+  .burger { display: grid; }
+  .header__castrol { margin-inline-start: auto; }
+  .nav { display: none; position: absolute; inset: calc(100% - 2px) 12px auto; max-height: calc(100vh - var(--header) - 16px); overflow-y: auto; margin: 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); pointer-events: auto; }
+  .nav.is-open { display: block; }
+  .nav > ul { display: block; }
+  .nav__item { flex-wrap: wrap; }
+  .nav__link { flex: 1; padding: 12px; font-size: 1rem; }
+  .nav__toggle { width: 48px; min-height: 44px; }
+  .menu { display: none; position: static; width: 100%; padding: 0 0 8px; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; transition: none; }
+  .has-menu.is-open .menu { display: block; }
+}
+
+@media (max-width: 720px) {
+  .strip__d { display: none; }
+  .strip__m { display: block; }
+}
+
+@media (max-width: 660px) {
+  .header__row { gap: 8px; padding-inline: 12px; }
+  .header__logo img { width: 150px; }
+  .header > .header__row > .header__lang { display: none; }
+  .header__castrol { margin-inline-start: auto; min-height: 38px; gap: 6px; padding: 4px 10px; font-size: .72rem; text-transform: uppercase; white-space: nowrap; }
+  .header__castrol img { width: 20px; height: 20px; }
+  .burger { flex: none; width: 40px; height: 40px; }
+  .nav__lang { display: block; padding: 8px 12px 4px; }
+  .nav__lang .header__lang { width: 100%; }
+}
+
+@media (max-width: 419px) {
+  .header__row { gap: 6px; padding-inline: 8px; }
+  .header__logo img { width: 134px; }
+  .header__castrol { padding-inline: 8px; font-size: .64rem; }
+  .burger { width: 36px; }
+}
+
+/* the smallest phones: show the Castrol mark only */
+@media (max-width: 374px) {
+  .header__logo img { width: 124px; }
+}
+
+@media (max-width: 349px) {
+  .header__castrol span { display: none; }
+}
+
+/* phones held sideways */
+@media (max-height: 520px) {
+  :root { --header: 76px; }
+}

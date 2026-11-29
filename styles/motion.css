@@ -1,0 +1,38 @@
+/* Calm, short transitions. All of them switch off for visitors who prefer reduced motion. */
+
+/* Soft fade between pages (browsers that support it) */
+@view-transition { navigation: auto; }
+
+/* Sections rise gently into view (classes are added by main.js) */
+.reveal { opacity: 0; transform: translateY(18px); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity .6s ease var(--delay, 0s), transform .6s ease var(--delay, 0s); }
+
+/* Banner text enters line by line */
+.hero__copy > * { opacity: 0; transform: translateY(16px); transition: opacity .2s, transform .2s; }
+.hero__slide.is-active .hero__copy > * { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; transition-delay: .4s; }
+.hero__slide.is-active .hero__copy > :nth-child(2) { transition-delay: .5s; }
+.hero__slide.is-active .hero__copy > :nth-child(3) { transition-delay: .6s; }
+.hero__slide.is-active .hero__copy > :nth-child(4) { transition-delay: .7s; }
+
+/* Inner page banner title */
+.banner__content { animation: rise .6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Hover */
+.card__img { transition: transform .45s ease; }
+a.card:hover .card__img { transform: scale(1.04); }
+.card__body { position: relative; background: #fff; }
+.btn .ic, .more .ic { transition: transform .2s; }
+.btn:hover .ic--arrow, a.card:hover .more .ic { transform: translateX(3px); }
+.logos li, .features li { transition: border-color .2s, box-shadow .2s; }
+.logos li:hover, .features li:hover { border-color: var(--green-bright); box-shadow: var(--shadow); }
+
+/* Back to top */
+.to-top { position: fixed; z-index: 40; inset-inline-end: 18px; bottom: 18px; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--green); color: #fff; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility .25s; }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy > * { transform: none; }
+  .banner__content, .ticker__track { animation: none; }
+  .ticker { overflow-x: auto; }
+}
