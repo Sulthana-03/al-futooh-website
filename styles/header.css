@@ -1,8 +1,8 @@
 /* Navbar: floating rounded bar. Solid white, so page content never shows through it. */
-.header { position: sticky; top: 0; z-index: 50; height: var(--header); padding-top: 10px; pointer-events: none; }
+.header { position: sticky; top: 0; z-index: 50; height: var(--header); padding-top: 10px; pointer-events: none; container-type: inline-size; }
 .header__row { display: flex; align-items: center; gap: 14px; width: min(1440px, 100% - 24px); height: calc(var(--header) - 18px); margin-inline: auto; padding-inline: 18px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 24px -18px rgb(8 60 34 / .45); pointer-events: auto; transition: box-shadow .25s; }
 .header.is-scrolled .header__row { box-shadow: 0 16px 36px -16px rgb(8 60 34 / .45); }
-.header__logo { flex: none; }
+.header__logo { flex: 0 1 auto; min-width: 0; }
 .header__logo img { width: 250px; }
 
 .nav { margin-inline-start: auto; }
@@ -24,9 +24,6 @@
 .menu small { display: block; color: var(--muted); }
 .menu__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--green-soft); color: var(--green); }
 .menu__icon .ic { width: 17px; height: 17px; }
-.has-menu.is-open .menu { opacity: 1; visibility: visible; transform: none; }
-.has-menu.is-open .nav__toggle .ic { transform: rotate(180deg); }
-
 .header__castrol { display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; font-size: .94rem; font-weight: 700; color: var(--green); }
 .header__castrol:hover { border-color: var(--green-bright); }
 .header__lang { display: grid; place-items: center; flex: none; min-height: 48px; padding: 4px 20px; border: 1px solid var(--line); border-radius: 99px; font-size: .98rem; font-weight: 700; color: var(--green); }
@@ -40,8 +37,23 @@
 .strip__m { display: none; }
 
 @media (min-width: 1281px) {
-  .has-menu:hover .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; transform: none; }
   .nav__item:nth-last-child(-n+3) .menu { inset-inline: auto 0; }
+}
+
+/* Laptops and desktops: dropdowns open on hover (or keyboard focus) only.
+   The arrow points down at rest and up while its dropdown is open. Clicking it does nothing. */
+@media (min-width: 1281px) and (hover: hover) {
+  .nav__toggle { pointer-events: none; }
+  .has-menu:hover .menu, .has-menu:has(:focus-visible) .menu { opacity: 1; visibility: visible; transform: none; }
+  .has-menu:hover .nav__toggle .ic, .has-menu:has(:focus-visible) .nav__toggle .ic { transform: rotate(180deg); }
+  .nav:has(.has-menu:hover) .has-menu:not(:hover) .menu { opacity: 0; visibility: hidden; }
+  .nav:has(.has-menu:hover) .has-menu:not(:hover) .nav__toggle .ic { transform: none; }
+}
+
+/* Touch screens (and the collapsed menu): the arrow opens and closes the dropdown */
+@media (max-width: 1280px), (hover: none) {
+  .has-menu.is-open .menu { opacity: 1; visibility: visible; transform: none; }
+  .has-menu.is-open .nav__toggle .ic { transform: rotate(180deg); }
 }
 
 @media (min-width: 1281px) and (max-width: 1480px) {
@@ -88,13 +100,18 @@
   .burger { width: 36px; }
 }
 
-/* the smallest phones: show the Castrol mark only */
 @media (max-width: 374px) {
   .header__logo img { width: 124px; }
 }
 
-@media (max-width: 349px) {
-  .header__castrol span { display: none; }
+/* narrow header: "Castrol Global" goes on two lines */
+@container (max-width: 359px) {
+  .header__castrol span { width: min-content; white-space: normal; line-height: 1.15; }
+}
+
+/* the narrowest: show the Castrol mark only (the name stays readable to screen readers) */
+@container (max-width: 299px) {
+  .header__castrol span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* phones held sideways */

@@ -49,9 +49,11 @@ export default function Hero({ lang }: { lang: Lang }) {
             </div>
             <div className="wrap hero__content">
               <div className="hero__copy">
-                <p className="hero__kicker">{t(slide.kicker)}</p>
-                <Title className="hero__title">{t(slide.title)}</Title>
-                <p className="hero__text">{t(slide.text)}</p>
+                <div className="hero__lead">
+                  <p className="hero__kicker">{t(slide.kicker)}</p>
+                  <Title className="hero__title">{t(slide.title)}</Title>
+                  <p className="hero__text">{t(slide.text)}</p>
+                </div>
                 <div className="hero__actions">
                   <Link className="btn btn--solid" href={localize(lang, slide.cta.href)}>
                     {t(slide.cta.label)} <Icon name="arrow" />
