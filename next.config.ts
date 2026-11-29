@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false, // do not generate AGENTS.md
 
+  // Pictures: send the smallest format the browser understands, and keep each resized copy for 31 days.
+  images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2678400 },
+
   // English has no prefix in the address: "/about" is served by app/[lang]/about with lang = "en".
   async rewrites() {
     return {

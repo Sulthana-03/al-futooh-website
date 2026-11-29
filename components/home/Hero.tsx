@@ -13,7 +13,16 @@ export default function Hero({ lang }: { lang: Lang }) {
   const t = getT(lang);
   const [index, setIndex] = useState(0);
   const [automatic, setAutomatic] = useState(true);
+  // the other slides' photos wait until the page has loaded, so the first one arrives sooner
+  const [loaded, setLoaded] = useState(false);
   const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const done = () => setLoaded(true);
+    if (document.readyState === 'complete') done();
+    else window.addEventListener('load', done, { once: true });
+    return () => window.removeEventListener('load', done);
+  }, []);
 
   useEffect(() => {
     if (!automatic || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -37,15 +46,17 @@ export default function Hero({ lang }: { lang: Lang }) {
         return (
           <div key={slide.image} className={`hero__slide${i === index ? ' is-active' : ''}`} inert={i !== index}>
             <div className="hero__media">
-              <Image
-                src={`/images/${slide.image}.webp`}
-                alt={t(slide.alt)}
-                fill
-                sizes="100vw"
-                loading={i === 0 ? 'eager' : 'lazy'}
-                fetchPriority={i === 0 ? 'high' : 'auto'}
-                style={{ objectPosition: slide.focus }}
-              />
+              {(i === 0 || i === index || loaded) && (
+                <Image
+                  src={`/images/${slide.image}.webp`}
+                  alt={t(slide.alt)}
+                  fill
+                  sizes="100vw"
+                  loading="eager"
+                  fetchPriority={i === 0 ? 'high' : 'low'}
+                  style={{ objectPosition: slide.focus }}
+                />
+              )}
             </div>
             <div className="wrap hero__content">
               <div className="hero__copy">

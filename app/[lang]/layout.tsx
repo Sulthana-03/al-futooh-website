@@ -3,8 +3,10 @@ import { Cairo, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import BackToTop from '@/components/layout/BackToTop';
+import { RecordEarlyTaps, ReplayEarlyTaps } from '@/components/layout/EarlyTaps';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import NavProgress from '@/components/layout/NavProgress';
 import Preloader from '@/components/layout/Preloader';
 import PromoStrip from '@/components/layout/PromoStrip';
 import RevealOnScroll from '@/components/layout/RevealOnScroll';
@@ -18,6 +20,7 @@ import '@/styles/sections.css';
 import '@/styles/footer.css';
 import '@/styles/preloader.css';
 import '@/styles/motion.css';
+import '@/styles/touch.css';
 import '@/styles/rtl.css';
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-jakarta' });
@@ -34,9 +37,11 @@ export default async function RootLayout({ children, params }: { children: React
   const t = getT(lang);
 
   return (
-    <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={`${jakarta.variable} ${cairo.variable}`} data-scroll-behavior="smooth">
+    <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={`${jakarta.variable} ${cairo.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <RecordEarlyTaps />
         <Preloader />
+        <NavProgress />
         <a className="skip" href="#main">
           {t('Skip to content')}
         </a>
@@ -46,6 +51,7 @@ export default async function RootLayout({ children, params }: { children: React
         <Footer lang={lang} />
         <BackToTop label={t('Back to top')} />
         <RevealOnScroll />
+        <ReplayEarlyTaps />
       </body>
     </html>
   );
