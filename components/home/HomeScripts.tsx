@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Swiper from 'swiper';
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules';
+import { afterLoadingScreen } from '@/components/layout/Preloader';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 
@@ -24,15 +25,6 @@ export default function HomeScripts() {
 
     /* ---------- sliders ---------- */
     const sliders = [
-      new Swiper(one('.banner-active'), {
-        modules,
-        speed: 3000,
-        loop: true,
-        slidesPerView: 1,
-        effect: 'fade',
-        autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: false },
-        navigation: { nextEl: '.array-prev', prevEl: '.array-next' },
-      }),
       new Swiper(one('.service-slider-5'), {
         modules,
         spaceBetween: 30,
@@ -53,6 +45,22 @@ export default function HomeScripts() {
       }),
     ];
     cleanups.push(() => sliders.forEach((s) => s.destroy(true, true)));
+
+    // the banner waits until the loading screen has gone, so visitors see its animation from the start
+    cleanups.push(
+      afterLoadingScreen(() => {
+        const banner = new Swiper(one('.banner-active'), {
+          modules,
+          speed: 3000,
+          loop: true,
+          slidesPerView: 1,
+          effect: 'fade',
+          autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: false },
+          navigation: { nextEl: '.array-prev', prevEl: '.array-next' },
+        });
+        sliders.push(banner);
+      }),
+    );
 
     /* ---------- same headline height on every slide, so the button never moves ---------- */
     const titles = [...document.querySelectorAll<HTMLElement>('.hero-content :is(h1, h2)')];

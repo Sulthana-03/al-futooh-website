@@ -2,6 +2,16 @@
 
 import { useEffect, useState } from 'react';
 
+/** Runs `start` once the loading screen has gone (at once if it already has). Returns a way to cancel. */
+export function afterLoadingScreen(start: () => void) {
+  if (document.documentElement.dataset.loaded) {
+    start();
+    return () => {};
+  }
+  window.addEventListener('site:loaded', start, { once: true });
+  return () => window.removeEventListener('site:loaded', start);
+}
+
 /**
  * Loading animation of the approved design, with its timing: the ball bounces until 2 seconds after the page
  * has loaded, swings across, then the screen fades away. If scripts fail, reference-fit.css removes it anyway.
@@ -25,6 +35,12 @@ export default function Preloader() {
       timers.forEach(clearTimeout);
     };
   }, []);
+
+  useEffect(() => {
+    if (state !== 'gone') return;
+    document.documentElement.dataset.loaded = 'true';
+    window.dispatchEvent(new Event('site:loaded'));
+  }, [state]);
 
   if (state === 'gone') return null;
   return (

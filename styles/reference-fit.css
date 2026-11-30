@@ -58,3 +58,6 @@ html.is-smooth #smooth-content { padding-top: var(--header); }
   .ref .hero-1 .hero-height { min-height: 460px; padding-block: 16px 96px; }
   .ref .hero-section-1 .marquee-section-2 { bottom: 18px; }
 }
+
+/* the moving labels also wait for the loading screen to finish */
+html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-state: paused; }
