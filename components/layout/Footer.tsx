@@ -1,80 +1,119 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import Icon from '@/components/ui/Icon';
-import { brands, nav, site } from '@/lib/content';
-import { getT, localize, type Lang } from '@/lib/i18n';
+import { Fa, wow } from '@/components/home/parts';
+import { nav, site } from '@/lib/content';
+import { mapEmbed, social } from '@/lib/home-content';
 
-export default function Footer({ lang }: { lang: Lang }) {
-  const t = getT(lang);
+/** Footer of the client-approved design, shown on every page. */
+export default function Footer() {
+  const column = 'col-xl-3 col-lg-3 col-md-6 col-sm-12 wow fadeInUp';
   return (
-    <footer className="footer">
-      <div className="wrap footer__grid">
-        <div>
-          <Link className="footer__logo" href={localize(lang, '/')}>
-            <Image src="/images/brand/logo.webp" width={538} height={80} alt={t(site.name)} sizes="200px" />
-          </Link>
-          <p>{t('Licensed Castrol distributor and a growing family of businesses, serving Kuwait since 2001.')}</p>
-          <Image className="footer__badge" src="/images/brand/tuv.webp" width={72} height={71} alt={t('TÜV SÜD ISO 9001 certified')} />
+    <div className="ref">
+      <footer className="footer-section fix bg-cover" id="contact" style={{ backgroundImage: "url('/images/home/footer-bg.webp')" }}>
+        <div className="container">
+          <div className="footer-widget-wrapper-1">
+            <div className="row justify-content-between">
+              <div className={column} {...wow('.2s')}>
+                <div className="footer-widget-items">
+                  <div className="widget-head">
+                    <Link href="/">
+                      <img src="/images/home/logo-white.svg" alt={site.name} />
+                    </Link>
+                  </div>
+                  <div className="footer-content">
+                    <div className="offcanvas__wrapper p-0">
+                      <div className="social-icon-list mt-20">
+                        <span className="follow-title">Follow us:</span>
+                        <div className="social-icon d-flex align-items-center">
+                          {social.map((s) => (
+                            <a key={s.name} href={s.href || '#'} aria-label={s.name} {...(s.href ? { target: '_blank', rel: 'noopener' } : {})}>
+                              <Fa className="fab" name={s.icon} />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="award-icon d-flex align-items-center">
+                      <div className="icon">
+                        <img src="/images/home/footer-icon.webp" alt="TÜV SÜD ISO 9001 certified" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className={column} {...wow('.4s')}>
+                <div className="footer-widget-items">
+                  <div className="widget-head">
+                    <h3>Useful Link</h3>
+                  </div>
+                  <ul className="list-area">
+                    {nav
+                      .filter((n) => n.id !== 'home')
+                      .map((n) => (
+                        <li key={n.id}>
+                          <Link href={n.href}>
+                            <Fa className="fa-regular fa-chevrons-right" name="chevrons" /> {n.label}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className={column} {...wow('.6s')}>
+                <div className="footer-widget-items">
+                  <div className="widget-head">
+                    <h3>Contact Us</h3>
+                  </div>
+                  <div className="footer-info-area">
+                    <div className="footer-info-top">
+                      <div className="info-item wow fadeInUp" {...wow('.2s')}>
+                        <div className="icon">
+                          <img src="/images/home/icon-support.svg" alt="" />
+                        </div>
+                        <div className="content">
+                          <h5 className="info-title">Get in Touch</h5>
+                          <p>
+                            <a href={`tel:${site.phones[0].tel}`}>
+                              <bdi dir="ltr">+965 24818180</bdi>
+                            </a>
+                          </p>
+                          <p className="mt-2">
+                            <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="info-item wow mt-3 fadeInUp" {...wow('.4s')}>
+                        <div className="icon">
+                          <img src="/images/home/icon-pin.svg" alt="" />
+                        </div>
+                        <div className="content">
+                          <h2 className="info-title">Our Location:</h2>
+                          <p>{site.address}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className={column} {...wow('.8s')}>
+                <div className="footer-widget-items">
+                  <div className="footer-form-items">
+                    <h3 className="subscribe-text">Location</h3>
+                    <iframe title="Map showing our office" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <h2>{t('Explore')}</h2>
-          <ul className="footer__links">
-            {nav.map((n) => (
-              <li key={n.id}>
-                <Link href={localize(lang, n.href)}>{t(n.label)}</Link>
-              </li>
-            ))}
-          </ul>
+        <div className="footer-bottom wow fadeInUp" {...wow('.3s')}>
+          <div className="container">
+            <p className="text-1">{`Copyright © ${site.year} ${site.name}. All Rights Reserved.`}</p>
+          </div>
         </div>
-        <div>
-          <h2>{t('Products')}</h2>
-          <ul className="footer__links">
-            {brands.map((b) => (
-              <li key={b.slug}>
-                <Link href={localize(lang, `/products/${b.slug}`)}>{t(b.name)}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2>{t('Contact')}</h2>
-          <ul className="footer__contact">
-            <li>
-              <Icon name="pin" />
-              <span>
-                {t(site.address)}
-                <br />
-                <Link className="footer__maplink" href={localize(lang, '/contact#map')}>
-                  {t('View on map')}
-                </Link>
-              </span>
-            </li>
-            <li>
-              <Icon name="phone" />
-              <span>
-                {site.phones.map((p) => (
-                  <a key={p.tel} className="footer__line" href={`tel:${p.tel}`}>
-                    <bdi dir="ltr">{p.display}</bdi>
-                  </a>
-                ))}
-              </span>
-            </li>
-            <li>
-              <Icon name="mail" />
-              <span>
-                {Object.values(site.emails).map((e) => (
-                  <a key={e} className="footer__line" href={`mailto:${e}`}>
-                    {e}
-                  </a>
-                ))}
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="footer__bottom">
-        <p className="wrap">{t(`© ${site.year} ${site.name}. All rights reserved.`)}</p>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

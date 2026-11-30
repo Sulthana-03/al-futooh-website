@@ -3,11 +3,9 @@
 import type { FormEvent } from 'react';
 import Icon from '@/components/ui/Icon';
 import { site } from '@/lib/content';
-import { getT, type Lang } from '@/lib/i18n';
 
 /** Opens the visitor's email app with the message ready to send (no server needed). */
-export default function EnquiryForm({ lang }: { lang: Lang }) {
-  const t = getT(lang);
+export default function EnquiryForm() {
 
   const send = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -19,20 +17,20 @@ export default function EnquiryForm({ lang }: { lang: Lang }) {
 
   return (
     <form className="form" id="enquiry" onSubmit={send}>
-      <h2>{t('Send an enquiry')}</h2>
+      <h2>Send an enquiry</h2>
       <label>
-        {t('Your name')} <input name="name" autoComplete="name" required />
+        Your name <input name="name" autoComplete="name" required />
       </label>
       <label>
-        {t('Email address')} <input name="email" type="email" autoComplete="email" required />
+        Email address <input name="email" type="email" autoComplete="email" required />
       </label>
       <label>
-        {t('How can we help?')} <textarea name="message" rows={5} required />
+        How can we help? <textarea name="message" rows={5} required />
       </label>
       <button className="btn btn--solid" type="submit">
-        {t('Send enquiry')} <Icon name="arrow" />
+        Send enquiry <Icon name="arrow" />
       </button>
-      <p className="form__note">{t(`This opens your email app with the message ready to send to ${site.emails.sales}.`)}</p>
+      <p className="form__note">{`This opens your email app with the message ready to send to ${site.emails.sales}.`}</p>
     </form>
   );
 }

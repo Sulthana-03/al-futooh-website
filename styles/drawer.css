@@ -1,0 +1,54 @@
+/* Three-line button and side panel of the approved design (components/layout/Drawer.tsx) */
+.burger { display: flex; flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0 9px; border: 0; background: none; cursor: pointer; }
+.burger span { display: block; width: 18px; height: 2px; border-radius: 10px; background: #000; transition: width .3s; }
+.burger span:first-child, .burger span:last-child { width: 25px; }
+@media (hover: hover) { .burger:hover span { width: 100%; } }
+
+.drawer-shade { position: fixed; z-index: 120; inset: 0; backdrop-filter: blur(10px); background: rgb(255 255 255 / .2); opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s; }
+.drawer-shade.is-open { opacity: .8; visibility: visible; }
+
+.drawer { position: fixed; z-index: 130; top: 15px; right: 0; bottom: 15px; display: flex; flex-direction: column; width: min(470px, 100% - 30px); padding: 40px; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; background: #022423; color: #c1d2ce; font: 500 16px/1.75 var(--font-dm), var(--font-jakarta), system-ui, sans-serif; transform: translateX(calc(100% + 80px)); transition: transform .45s ease-in-out; scrollbar-width: none; }
+.drawer.is-open { transform: translateX(-15px); }
+.drawer > * { flex: none; }
+.drawer h2 { color: #fff; font: 700 1.5rem/1.3 var(--font-mona), var(--font-jakarta), system-ui, sans-serif; letter-spacing: 0; }
+
+.drawer__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
+.drawer__top img { width: 250px; max-width: 100%; height: auto; }
+.drawer__close { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; transition: transform .4s, color .4s; }
+.drawer__close .ic { width: 34px; height: 34px; }
+.drawer__close:hover { color: #00a759; transform: rotate(90deg); }
+.drawer__about { font-size: 15px; }
+
+.drawer__nav { display: none; }
+.drawer__row { display: flex; align-items: center; border-bottom: 1px solid rgb(255 255 255 / .12); }
+.drawer__row a { flex: 1; padding: 11px 0; color: #fff; font-weight: 600; }
+.drawer__row a.is-active { color: #00c468; }
+.drawer__row button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #fff; cursor: pointer; }
+.drawer__row button .ic { width: 16px; height: 16px; transition: transform .25s; }
+.is-expanded .drawer__row button .ic { transform: rotate(180deg); }
+.drawer__sub { display: none; }
+.is-expanded .drawer__sub { display: block; }
+.drawer__sub a { display: block; padding: 9px 0 9px 18px; border-bottom: 1px solid rgb(255 255 255 / .08); }
+
+.drawer__contact { margin-top: 30px; }
+.drawer__contact > div { margin-top: 14px; }
+.drawer__contact span { display: block; }
+.drawer__contact a, .drawer__contact p { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; color: #fff; font: 600 17px/1.75 var(--font-mona), var(--font-jakarta), system-ui, sans-serif; }
+.drawer__social { margin-top: 30px; }
+.drawer__social ul { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+.drawer__social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(193 210 206 / .07); color: #fff; transition: background-color .3s, color .3s; }
+.drawer__social a:hover { background: #00a759; color: #022423; }
+.drawer__social .ic { width: 16px; height: 16px; }
+
+/* when the header has no room for the menu, it moves into the panel */
+@media (max-width: 1280px) {
+  .drawer__about { display: none; }
+  .drawer__nav { display: block; }
+}
+
+@media (max-width: 575px) {
+  .drawer { width: min(390px, 100% - 30px); padding: 20px; }
+  .drawer h2 { font-size: 1.25rem; }
+  .drawer__top img { width: 200px; }
+  .drawer__contact a, .drawer__contact p { font-size: 15px; }
+}

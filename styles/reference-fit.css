@@ -1,0 +1,37 @@
+/* The only changes to the approved design (reference.css), so it fits under our header and works in Arabic. */
+
+/* wrapper for the parts that float over every page */
+.ref.ref-chrome { display: contents; }
+
+/* icons take the place of the approved design's icon font */
+.ref i svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; }
+.ref .video-btn i svg { width: .9em; height: .9em; }
+
+/* the banner fills what is left of the first screen under our header and Castrol strip */
+.ref .hero-1 .hero-height { height: calc(100svh - var(--header) - 4.55vw); min-height: 560px; }
+@media (max-width: 720px) {
+  .ref .hero-1 .hero-height { height: calc(100svh - var(--header) - 11.1vw); }
+}
+
+/* smooth scrolling moves the page content, so our header is pinned instead of "sticky" */
+html.is-smooth .header { position: fixed; inset: 0 0 auto; }
+html.is-smooth #smooth-content { padding-top: var(--header); }
+
+/* video window */
+.video-dialog { width: min(900px, 100% - 24px); max-width: none; padding: 0; overflow: visible; border: 0; background: transparent; }
+.video-dialog::backdrop { background: rgb(11 11 11 / .8); }
+.video-dialog button { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 4px auto; border: 0; background: none; color: #fff; cursor: pointer; }
+.video-dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+
+/* loading animation: fade at the end, and a safety net if scripts never arrive */
+.ref .preloader { transition: opacity .4s; animation: ref-preloader-safety 0s linear 9s forwards; }
+.ref .preloader.is-leaving { opacity: 0; }
+@keyframes ref-preloader-safety { to { opacity: 0; visibility: hidden; } }
+
+/* a mouse follower makes no sense under a finger */
+@media (hover: none), (pointer: coarse) {
+  .ref .mouseCursor { display: none; }
+}
+
+/* the approved design blurs and slides these pictures in again on hover: switched off, pictures stay still */
+.ref :is(.about-feature-box-style-2 .thumb, .service-box-items .thumb, .service-box-items-5 .thumb) img { position: relative !important; transform: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }

@@ -10,11 +10,10 @@ declare global {
 }
 
 // Runs as soon as the HTML arrives, long before the rest of the scripts on a slow phone connection.
-const record = `(function(){try{if(sessionStorage.getItem('seen'))document.documentElement.setAttribute('data-seen','');sessionStorage.setItem('seen','1')}catch(e){}
-var last=null;function on(e){var b=e.target.closest&&e.target.closest('button');if(b){e.preventDefault();last=b}}
+const record = `(function(){var last=null;function on(e){var b=e.target.closest&&e.target.closest('button');if(b){e.preventDefault();last=b}}
 addEventListener('click',on,true);window.__takeTap=function(){removeEventListener('click',on,true);return last}})()`;
 
-/** Place first in <body>. Also notes a repeat visit, so the opening animation is skipped (styles/preloader.css). */
+/** Place first in <body>. */
 export function RecordEarlyTaps() {
   return <script dangerouslySetInnerHTML={{ __html: record }} />;
 }

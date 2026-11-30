@@ -20,15 +20,15 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 8px); }
 body { margin: 0; font: 16px/1.65 var(--font-jakarta), system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
-img, svg { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: inherit; text-decoration: none; }
-h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
-ul { padding: 0; list-style: none; }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
-h2 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); font-weight: 800; }
-h3 { font-size: 1.08rem; font-weight: 700; }
-button, input, textarea { font: inherit; color: inherit; }
+:where(img, svg):where(:not(.ref *)) { display: block; max-width: 100%; }
+img:where(:not(.ref *)) { height: auto; }
+a:where(:not(.ref *)) { color: inherit; text-decoration: none; }
+:where(h1, h2, h3, p, ul, dl, dd, figure):where(:not(.ref *)) { margin: 0; }
+ul:where(:not(.ref *)) { padding: 0; list-style: none; }
+:where(h1, h2, h3):where(:not(.ref *)) { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+h2:where(:not(.ref *)) { font-size: clamp(1.6rem, 2.6vw, 2.15rem); font-weight: 800; }
+h3:where(:not(.ref *)) { font-size: 1.08rem; font-weight: 700; }
+:where(button, input, textarea):where(:not(.ref *)) { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 

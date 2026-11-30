@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { useEffect, useState } from 'react';
 
 /**
@@ -14,6 +15,14 @@ export default function NavProgress() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => setBusy(false), [pathname]);
+
+  // arriving on another page at a section (such as /about#mission): leaving the home page's smooth scrolling
+  // loses the position, so go there once the new page is on screen
+  useEffect(() => {
+    if (pathname === '/' || !window.location.hash) return;
+    const timer = window.setTimeout(() => document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView(), 200);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   useEffect(() => {
     let timer = 0;
@@ -30,7 +39,12 @@ export default function NavProgress() {
         event.preventDefault();
         if (url.href !== window.location.href) window.history.pushState(null, '', url.href);
         // wait a moment so the menu has closed
-        window.setTimeout(() => (section ? section.scrollIntoView() : window.scrollTo({ top: 0 })), 30);
+        window.setTimeout(() => {
+          const smoother = document.documentElement.classList.contains('is-smooth') ? ScrollSmoother.get() : undefined;
+          if (smoother) smoother.scrollTo(section ?? 0, true, section ? 'top 110px' : undefined);
+          else if (section) section.scrollIntoView();
+          else window.scrollTo({ top: 0 });
+        }, 30);
         return;
       }
 

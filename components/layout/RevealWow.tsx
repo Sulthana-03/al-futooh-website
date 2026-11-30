@@ -1,0 +1,39 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
+
+/** What WOW.js does in the approved design: ".wow" elements fade up when they are scrolled into view. */
+export default function RevealWow() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const elements = [...document.querySelectorAll<HTMLElement>('.ref .wow')];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        const el = target as HTMLElement;
+        el.style.visibility = '';
+        el.style.animationName = '';
+        el.style.animationDelay = el.dataset.wowDelay ?? '';
+        el.classList.add('animated');
+      });
+    });
+    elements.forEach((el) => {
+      el.style.visibility = 'hidden';
+      el.style.animationName = 'none';
+      observer.observe(el);
+    });
+    return () => {
+      observer.disconnect();
+      elements.forEach((el) => {
+        el.classList.remove('animated');
+        el.style.visibility = el.style.animationName = el.style.animationDelay = '';
+      });
+    };
+  }, [pathname]);
+
+  return null;
+}

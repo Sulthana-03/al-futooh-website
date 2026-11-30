@@ -4,24 +4,17 @@ a, button { -webkit-tap-highlight-color: rgb(24 169 87 / .14); }
 
 /* Page-loading bar (components/layout/NavProgress.tsx). Waits a moment so fast pages never flash it. */
 .nav-progress { position: fixed; z-index: 150; inset: 0 0 auto; height: 3px; background: var(--amber); transform-origin: left; transform: scaleX(0); animation: nav-progress 8s cubic-bezier(.1, .7, .2, 1) .12s forwards; }
-[dir="rtl"] .nav-progress { transform-origin: right; }
 @keyframes nav-progress { to { transform: scaleX(.92); } }
 
 @media (hover: none) {
   /* a "hover" would stay stuck after a finger lifts, so nothing moves on hover here */
   a.card:hover, a.card:hover .card__img { transform: none; box-shadow: none; }
-  .ticker:hover .ticker__track { animation-play-state: running; }
 
   /* a small press instead */
-  .btn, a.card, .quick a, .burger, .nav__link, .menu a, .header__castrol, .header__lang, .to-top, .hero__controls button { transition: transform .12s ease, background-color .2s, opacity .25s, visibility .25s; }
-  .btn:active, a.card:active, .burger:active, .header__castrol:active, .header__lang:active, .to-top.is-visible:active, .hero__controls button:active { transform: scale(.97); }
-  .quick a:active, .nav__link:active, .menu a:active { background-color: var(--green-soft); }
+  .btn, a.card, .nav__link, .menu a, .header__castrol { transition: transform .12s ease, background-color .2s, opacity .25s, visibility .25s; }
+  .btn:active, a.card:active:active, .header__castrol:active:active { transform: scale(.97); }
+  .nav__link:active, .menu a:active { background-color: var(--green-soft); }
 
-  /* footer and breadcrumb links: room for a fingertip */
-  .footer__links { gap: 0; }
-  .footer__links a, .crumbs a { display: inline-block; padding-block: 5px; }
+  /* breadcrumb links: room for a fingertip */
+  .crumbs a { display: inline-block; padding-block: 5px; }
 }
-
-/* the thin slide dashes get a finger-sized touch area */
-.hero__controls .hero__dot { position: relative; }
-.hero__controls .hero__dot::after { content: ""; position: absolute; inset: -17px -4px; }

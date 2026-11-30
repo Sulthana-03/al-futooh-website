@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { localize, type Lang } from '@/lib/i18n';
 
-type Props = { lang: Lang; href: string; className?: string; children: ReactNode };
+type Props = { href: string; className?: string; children: ReactNode };
 
 /** Internal pages use Next.js navigation; outside links open safely. */
-export default function SmartLink({ lang, href, className, children }: Props) {
+export default function SmartLink({ href, className, children }: Props) {
   if (href.startsWith('/')) {
     return (
-      <Link href={localize(lang, href)} className={className}>
+      <Link href={href} className={className}>
         {children}
       </Link>
     );

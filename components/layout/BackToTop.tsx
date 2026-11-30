@@ -1,21 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Icon from '@/components/ui/Icon';
+import { Fa } from '@/components/home/parts';
 
+/** Back to top button of the approved design: appears when the end of the page is reached. */
 export default function BackToTop({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 700);
+    const onScroll = () => setVisible(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <button className={`to-top${visible ? ' is-visible' : ''}`} type="button" aria-label={label} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-      <Icon name="up" />
+    <button id="back-top" className={`back-to-top${visible ? ' show' : ''}`} type="button" aria-label={label} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+      <Fa className="fa-regular fa-arrow-up" name="up" />
     </button>
   );
 }

@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-const TARGETS = '.head, .card, .features li, .split > *, .logos li, .cta, .contact > *, .parts__copy, .quick__grid';
+const TARGETS = '.card, .split > *, .logos li, .cta, .contact > *';
 
 /** Lets sections rise gently into view as the visitor scrolls (see styles/motion.css). */
 export default function RevealOnScroll() {
