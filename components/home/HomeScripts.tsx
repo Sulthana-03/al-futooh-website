@@ -54,6 +54,18 @@ export default function HomeScripts() {
     ];
     cleanups.push(() => sliders.forEach((s) => s.destroy(true, true)));
 
+    /* ---------- same headline height on every slide, so the button never moves ---------- */
+    const titles = [...document.querySelectorAll<HTMLElement>('.hero-content :is(h1, h2)')];
+    const level = () => {
+      titles.forEach((t) => (t.style.minHeight = ''));
+      const tallest = Math.max(...titles.map((t) => t.offsetHeight));
+      titles.forEach((t) => (t.style.minHeight = `${tallest}px`));
+    };
+    level();
+    document.fonts.ready.then(level);
+    window.addEventListener('resize', level);
+    cleanups.push(() => window.removeEventListener('resize', level));
+
     /* ---------- smooth scrolling ---------- */
     let smoother: ScrollSmoother | undefined;
     {

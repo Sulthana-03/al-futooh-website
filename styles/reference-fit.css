@@ -1,4 +1,4 @@
-/* The only changes to the approved design (reference.css), so it fits under our header and works in Arabic. */
+/* The only changes to the approved design (reference.css), so it fits under our header. */
 
 /* wrapper for the parts that float over every page */
 .ref.ref-chrome { display: contents; }
@@ -6,12 +6,6 @@
 /* icons take the place of the approved design's icon font */
 .ref i svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; }
 .ref .video-btn i svg { width: .9em; height: .9em; }
-
-/* the banner fills what is left of the first screen under our header and Castrol strip */
-.ref .hero-1 .hero-height { height: calc(100svh - var(--header) - 4.55vw); min-height: 560px; }
-@media (max-width: 720px) {
-  .ref .hero-1 .hero-height { height: calc(100svh - var(--header) - 11.1vw); }
-}
 
 /* smooth scrolling moves the page content, so our header is pinned instead of "sticky" */
 html.is-smooth .header { position: fixed; inset: 0 0 auto; }
@@ -43,13 +37,24 @@ html.is-smooth #smooth-content { padding-top: var(--header); }
 .ref .about-feature-box-style-2 .thumb { flex: 1; height: auto; min-height: 472px; }
 .ref .about-feature-box-style-2 .thumb img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.ref .hero-1 .hero-content h2 { margin-top: 20px; max-width: 813px; color: var(--white); font-size: 60px; font-weight: 800; }
+/*
+ * Banner under our header. Both headlines get the same height (HomeScripts), so the text and button sit in
+ * exactly the same place on every slide, and a space is always kept above the moving labels.
+ */
+.ref .hero-1 .hero-height { display: flex; flex-direction: column; justify-content: center; height: auto; min-height: max(520px, calc(100svh - var(--site-header) - 4.55vw)); padding: 24px 20px 128px; }
+.ref .hero-1 .hero-content :is(h1, h2) { display: flex; flex-direction: column; justify-content: flex-end; max-width: 813px; margin-top: 0; color: var(--white); font-size: clamp(2rem, min(5vw, 8svh), 3.75rem); font-weight: 800; line-height: 1.15; }
+.ref .hero-1 .hero-content p { margin-top: clamp(14px, 2.4svh, 30px); }
+.ref .hero-1 .hero-button { margin-top: clamp(18px, 3.4svh, 44px); }
+.ref .hero-section-1 .marquee-section-2 { bottom: 34px; }
 @media (max-width: 1199px) {
-  .ref .hero-1 .hero-content h2 { margin: 20px auto 0; }
+  .ref .hero-1 .hero-content :is(h1, h2) { margin-inline: auto; text-align: center; }
 }
 @media (max-width: 767px) {
-  .ref .hero-1 .hero-content h2 { font-size: 50px; }
+  .ref .hero-1 .hero-height { min-height: max(520px, calc(100svh - var(--site-header) - 11.1vw)); padding-bottom: 108px; }
+  .ref .hero-1 .hero-content :is(h1, h2) { font-size: clamp(1.85rem, min(9vw, 6.4svh), 2.75rem); }
+  .ref .hero-section-1 .marquee-section-2 { bottom: 24px; }
 }
-@media (max-width: 575px) {
-  .ref .hero-1 .hero-content h2 { font-size: 40px; }
+@media (max-height: 640px) {
+  .ref .hero-1 .hero-height { min-height: 460px; padding-block: 16px 96px; }
+  .ref .hero-section-1 .marquee-section-2 { bottom: 18px; }
 }

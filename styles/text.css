@@ -1,16 +1,10 @@
-/* All paragraphs are justified. */
-main p, footer p, .drawer p { text-align: justify !important; hyphens: auto; }
-
-/* Paragraphs in centred blocks keep their last (or only) line in the centre. */
-.ref .client-text p, .ref .post-date p, .ref .date-items p, .ref .brand-top p, .ref .footer-bottom p, .lead--center { text-align-last: center; }
-main p.center-banner__title { text-align: center !important; hyphens: manual; }
-/* dates and the tagline are too narrow to hyphenate */
-.ref .client-text p, .ref .post-date p, .ref .date-items p { hyphens: manual; }
-
-@media (max-width: 1199px) {
-  .ref .hero-1 .hero-text, .ref .right-content p { text-align-last: center; }
-}
-
-@media (max-width: 767px) {
-  .ref .about-text, .ref .counter-items-style-1 p, .ref .service-box-items-5 .content p { text-align-last: center; }
+/*
+ * Justified text only where it reads well: long paragraphs in a wide column.
+ * Cards, short lines and phone screens stay left-aligned (or centred), so no wide gaps open between words.
+ */
+@media (min-width: 768px) {
+  .ref .about-text,        /* home: company introduction */
+  .split p,                /* about and product pages: text beside a picture */
+  .sub__text p,            /* subsidiaries */
+  .article__body p:not(.article__meta) { text-align: justify; hyphens: auto; }
 }

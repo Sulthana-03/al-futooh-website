@@ -15,6 +15,8 @@
   --shadow: 0 14px 34px -18px rgb(8 60 34 / .35);
   --section: 72px;
   --header: 102px;
+  /* the same height under a second name: inside the approved design (.ref), "--header" is a colour */
+  --site-header: var(--header);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

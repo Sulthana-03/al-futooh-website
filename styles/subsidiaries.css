@@ -10,7 +10,7 @@
 
 .sub__text { max-width: 560px; }
 .sub__text h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
-.sub__text p { margin-top: 22px; color: var(--muted); font-size: 1.05rem; line-height: 2; text-align: justify; hyphens: auto; }
+.sub__text p { margin-top: 22px; color: var(--muted); font-size: 1.05rem; line-height: 2; }
 .sub__button { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; margin-top: 36px; padding: 14px 40px; border-radius: 99px; background: var(--green); color: #fff; font-size: .9rem; font-weight: 800; text-transform: uppercase; box-shadow: var(--shadow); transition: background-color .2s; }
 .sub__button:hover { background: var(--green-dark); }
 .sub__button .ic { width: 18px; height: 18px; }
