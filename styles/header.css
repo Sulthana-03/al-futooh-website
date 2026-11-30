@@ -101,16 +101,3 @@
 @media (max-height: 520px) {
   :root { --header: 76px; }
 }
-
-/* highlighted company name: a soft green plate behind the logo */
-.header__logo { padding: 9px 14px; border-radius: 14px; background: var(--green-soft); }
-.header__logo img { mix-blend-mode: multiply; }
-.header__logo:hover { background: #dcf3e6; }
-
-@media (max-width: 660px) {
-  .header__logo { padding: 6px 8px; border-radius: 10px; }
-}
-
-@media (max-width: 419px) {
-  .header__logo { padding: 5px; }
-}
