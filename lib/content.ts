@@ -170,6 +170,7 @@ export const partners = [
   { name: 'Bridgestone', image: 'partners/bridgestone', w: 265, h: 42 },
   { name: 'Veedol', image: 'partners/veedol', w: 358, h: 110 },
   { name: 'Firestone', image: 'partners/firestone', w: 360, h: 68 },
+  { name: 'Nova', image: 'home/logo-3', w: 176, h: 76 },
 ];
 
 /** Navbar. Every dropdown item points to a real page or section. */
@@ -181,19 +182,7 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  {
-    id: 'home', label: 'Home', href: '/',
-    menu: [
-      { label: 'About our company', href: '/#about', icon: 'building' as IconName },
-      { label: 'Our services', href: '/#services', icon: 'drop' as IconName },
-      { label: 'Key figures', href: '/#figures', icon: 'shield' as IconName },
-      { label: 'Company video', href: '/#video', icon: 'play' as IconName },
-      { label: 'Our subsidiaries', href: '/#subsidiaries', icon: 'wrench' as IconName },
-      { label: 'Blog & news', href: '/#news', icon: 'cal' as IconName },
-      { label: 'Our partners', href: '/#partners', icon: 'check' as IconName },
-      { label: 'Contact & location', href: '/#contact', icon: 'pin' as IconName },
-    ],
-  },
+  { id: 'home', label: 'Home', href: '/' },
   { id: 'about', label: 'About Us', href: '/about' },
   {
     id: 'products', label: 'Products', href: '/products',

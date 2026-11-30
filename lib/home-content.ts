@@ -99,10 +99,10 @@ export const stories = {
 export const partnerBanner = {
   text: 'Together with Trusted Partners, We Build Strong Relationships and Deliver Lasting Value.',
   logos: [
-    { name: 'Firestone', image: 'logo-1' },
-    { name: 'Castrol', image: 'logo-2' },
-    { name: 'Varta', image: 'logo-3' },
-    { name: 'Nova', image: 'logo-4' },
+    { name: 'Castrol', image: 'logo-1' },
+    { name: 'Varta', image: 'logo-2' },
+    { name: 'Nova', image: 'logo-3' },
+    { name: 'Firestone', image: 'logo-4' },
   ],
 };
 
