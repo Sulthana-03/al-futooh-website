@@ -4,8 +4,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 /**
- * Makes sure a tapped link never looks ignored:
- * shows a thin bar while the next page is on its way, and scrolls again when the link points to where we already are.
+ * Makes sure a tapped link always answers the first time:
+ * - a link to a section (or the top) of the page you are on is scrolled here, because the Next.js router
+ *   only scrolled to the first section chosen and ignored the ones after it;
+ * - a link to another page shows a thin bar while that page is on its way.
  */
 export default function NavProgress() {
   const pathname = usePathname();
@@ -15,22 +17,23 @@ export default function NavProgress() {
 
   useEffect(() => {
     let timer = 0;
+    // "capture" runs before the Next.js link handler, which then leaves a prevented click alone
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest('a');
-      if (!link || link.target === '_blank' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (!link || link.target === '_blank' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname) {
-        // same address as now (a section chosen a second time): the router will not scroll, so we do
-        if (url.hash === window.location.hash) {
-          window.setTimeout(() => {
-            const section = url.hash && document.getElementById(url.hash.slice(1));
-            if (section) section.scrollIntoView();
-            else window.scrollTo({ top: 0 });
-          }, 50);
-        }
+
+      if (url.pathname === window.location.pathname && url.search === window.location.search) {
+        const section = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+        if (url.hash && !section) return;
+        event.preventDefault();
+        if (url.href !== window.location.href) window.history.pushState(null, '', url.href);
+        // wait a moment so the menu has closed
+        window.setTimeout(() => (section ? section.scrollIntoView() : window.scrollTo({ top: 0 })), 30);
         return;
       }
+
       setBusy(true);
       clearTimeout(timer);
       timer = window.setTimeout(() => setBusy(false), 20000);
