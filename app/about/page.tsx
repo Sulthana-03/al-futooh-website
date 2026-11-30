@@ -23,8 +23,7 @@ export default function AboutPage() {
             points={intro.points}
           />
           <SplitRow
-            variant="portrait"
-            image={{ src: 'subsidiaries/auto-quest', width: 288, height: 519, alt: 'Auto Quest service station' }}
+            image={{ src: 'subsidiaries/auto-quest', width: 288, height: 519, alt: 'Auto Quest service station', position: '50% 20%' }}
             title="From one distributorship to a family of businesses"
             paragraphs={['The group started with Castrol lubricants and has since diversified into car care through Auto Quest, healthy food through Health Quest, priority fuelling through Khida and construction through Technobat.']}
           >

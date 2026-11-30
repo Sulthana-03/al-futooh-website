@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import Icon from '@/components/ui/Icon';
 import { nav, site } from '@/lib/content';
 import { social } from '@/lib/home-content';
@@ -17,7 +16,6 @@ type Props = { open: boolean; path: string; onClose: () => void };
  * Large screens see the introduction; smaller screens see the menu in its place.
  */
 export default function Drawer({ open, path, onClose }: Props) {
-  const [expanded, setExpanded] = useState<string | null>(null);
   const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
   return (
@@ -38,28 +36,10 @@ export default function Drawer({ open, path, onClose }: Props) {
         <nav className="drawer__nav" aria-label="Menu">
           <ul>
             {nav.map((item) => (
-              <li key={item.id} className={expanded === item.id ? 'is-expanded' : undefined}>
-                <div className="drawer__row">
-                  <Link href={item.href} className={isActive(item.href) ? 'is-active' : undefined} onClick={onClose}>
-                    {item.label}
-                  </Link>
-                  {item.menu && (
-                    <button type="button" aria-expanded={expanded === item.id} aria-label={`Open ${item.label} menu`} onClick={() => setExpanded(expanded === item.id ? null : item.id)}>
-                      <Icon name="down" />
-                    </button>
-                  )}
-                </div>
-                {item.menu && (
-                  <ul className="drawer__sub">
-                    {item.menu.map((entry) => (
-                      <li key={entry.href}>
-                        <Link href={entry.href} onClick={onClose}>
-                          {entry.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              <li key={item.id} className="drawer__row">
+                <Link href={item.href} className={isActive(item.href) ? 'is-active' : undefined} onClick={onClose}>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

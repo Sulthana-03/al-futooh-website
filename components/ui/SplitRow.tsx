@@ -8,7 +8,7 @@ type Props = {
   title: string;
   paragraphs: string[];
   points?: string[];
-  variant?: 'cover' | 'contain' | 'portrait';
+  variant?: 'cover' | 'contain';
   children?: ReactNode;
   /** true for the first picture on a page, so it loads straight away */
   eager?: boolean;
@@ -17,7 +17,7 @@ type Props = {
 /** Image beside text; every second row is mirrored by CSS. Text arrives already translated. */
 export default function SplitRow({ id, image, title, paragraphs, points = [], variant = 'cover', eager = false, children }: Props) {
   return (
-    <article className={`split row${variant === 'portrait' ? ' row--portrait' : ''}`} id={id}>
+    <article className="split row" id={id}>
       <figure className={`split__media${variant === 'contain' ? ' split__media--contain' : ''}`}>
         <Image
           src={`/images/${image.src}.webp`}

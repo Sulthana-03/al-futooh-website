@@ -11,19 +11,7 @@
 .nav__link { padding: 13px 12px; font-size: 1.02rem; font-weight: 600; white-space: nowrap; }
 .nav__item:hover, .nav__item:has(.is-active) { background: var(--green-soft); }
 .nav__link.is-active { color: var(--green); }
-.has-menu .nav__link { padding-inline-end: 2px; }
-.nav__toggle { display: grid; place-items: center; padding-block: 10px; padding-inline: 2px 8px; border: 0; background: none; }
-.nav__toggle .ic { width: 15px; height: 15px; transition: transform .2s; }
 
-/* Dropdown */
-.menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 248px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
-.menu::before { content: ""; position: absolute; inset: -10px 0 auto; height: 10px; } /* keeps hover while moving down */
-.menu a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--radius-sm); font-size: .88rem; line-height: 1.35; white-space: nowrap; }
-.menu a:hover, .menu a:focus-visible { background: var(--green-soft); }
-.menu b { display: block; font-weight: 600; }
-.menu small { display: block; color: var(--muted); }
-.menu__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--green-soft); color: var(--green); }
-.menu__icon .ic { width: 17px; height: 17px; }
 .header__castrol { display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 99px; font-size: .94rem; font-weight: 700; color: var(--green); }
 .header__castrol:hover { border-color: var(--green-bright); }
 
@@ -31,26 +19,6 @@
 .strip { line-height: 0; direction: ltr; }
 .strip__svg { width: 100%; height: auto; }
 .strip__m { display: none; }
-
-@media (min-width: 1281px) {
-  .nav__item:nth-last-child(-n+3) .menu { inset-inline: auto 0; }
-}
-
-/* Laptops and desktops: dropdowns open on hover (or keyboard focus) only.
-   The arrow points down at rest and up while its dropdown is open. Clicking it does nothing. */
-@media (min-width: 1281px) and (hover: hover) {
-  .nav__toggle { pointer-events: none; }
-  .has-menu:hover .menu, .has-menu:has(:focus-visible) .menu { opacity: 1; visibility: visible; transform: none; }
-  .has-menu:hover .nav__toggle .ic, .has-menu:has(:focus-visible) .nav__toggle .ic { transform: rotate(180deg); }
-  .nav:has(.has-menu:hover) .has-menu:not(:hover) .menu { opacity: 0; visibility: hidden; }
-  .nav:has(.has-menu:hover) .has-menu:not(:hover) .nav__toggle .ic { transform: none; }
-}
-
-/* Touch screens: the arrow opens and closes the dropdown */
-@media (hover: none) {
-  .has-menu.is-open .menu { opacity: 1; visibility: visible; transform: none; }
-  .has-menu.is-open .nav__toggle .ic { transform: rotate(180deg); }
-}
 
 @media (min-width: 1281px) and (max-width: 1480px) {
   .header__row { gap: 10px; padding-inline: 14px; }

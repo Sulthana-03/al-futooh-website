@@ -11,9 +11,9 @@ a, button { -webkit-tap-highlight-color: rgb(24 169 87 / .14); }
   a.card:hover, a.card:hover .card__img { transform: none; box-shadow: none; }
 
   /* a small press instead */
-  .btn, a.card, .nav__link, .menu a, .header__castrol { transition: transform .12s ease, background-color .2s, opacity .25s, visibility .25s; }
+  .btn, a.card, .nav__link, .header__castrol { transition: transform .12s ease, background-color .2s, opacity .25s, visibility .25s; }
   .btn:active, a.card:active:active, .header__castrol:active:active { transform: scale(.97); }
-  .nav__link:active, .menu a:active { background-color: var(--green-soft); }
+  .nav__link:active { background-color: var(--green-soft); }
 
   /* breadcrumb links: room for a fingertip */
   .crumbs a { display: inline-block; padding-block: 5px; }

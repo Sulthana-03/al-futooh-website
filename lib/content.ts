@@ -173,21 +173,11 @@ export const partners = [
   { name: 'Nova', image: 'home/logo-3', w: 176, h: 76 },
 ];
 
-/** Navbar. Every dropdown item points to a real page or section. */
-export type NavItem = {
-  id: string;
-  label: string;
-  href: string;
-  menu?: { label: string; note?: string; href: string; icon: IconName }[];
-};
-
-export const nav: NavItem[] = [
+/** Navbar. Every item points to a real page. */
+export const nav = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'about', label: 'About Us', href: '/about' },
-  {
-    id: 'products', label: 'Products', href: '/products',
-    menu: brands.map((b) => ({ label: b.name, note: b.tag, href: `/products/${b.slug}`, icon: b.icon })),
-  },
+  { id: 'products', label: 'Products', href: '/products' },
   { id: 'subsidiaries', label: 'Subsidiaries', href: '/subsidiaries' },
   { id: 'news', label: 'News', href: '/news' },
   { id: 'partners', label: 'Our Partners', href: '/partners' },

@@ -20,10 +20,8 @@ export default function SubsidiariesPage() {
       <div className="sub-list">
         {subsidiaries.map((s) => (
           <article key={s.slug} id={s.slug} className="wrap sub">
-            <div className="sub__emblem">
-              <div className="sub__picture">
-                <Image src={`/images/${s.logo || `subsidiaries/${s.slug}`}.webp`} alt={s.name} fill sizes="320px" className={s.logo ? 'is-logo' : undefined} style={{ objectPosition: s.focus }} />
-              </div>
+            <div className="sub__picture">
+              <Image src={`/images/${s.logo || `subsidiaries/${s.slug}`}.webp`} alt={s.name} fill sizes="380px" className={s.logo ? 'is-logo' : undefined} style={{ objectPosition: s.focus }} />
             </div>
             <div className="sub__text">
               <h2>{s.name}</h2>

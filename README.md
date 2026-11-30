@@ -16,19 +16,29 @@ Next.js (App Router), React and TypeScript. English only.
 | `app/` | One folder per page. `layout.tsx` holds the navbar, strip and footer. |
 | `components/layout/` | Header and its side panel (Drawer), Footer, Castrol strip, opening animation, back-to-top, mouse follower |
 | `components/home/` | One file per home page section |
-| `components/ui/` | Small reusable pieces (banner, cards, icons) |
+| `components/ui/` | Small reusable pieces (banner, brand and product cards, icons) |
 | `components/forms/` | Enquiry form |
 | `lib/home-content.ts` | Home page text, pictures and social media links (client-approved design) |
 | `lib/content.ts` | Phone numbers, brands, news, the menu and the inner pages' text |
+| `lib/products.ts` | Product catalogue: the products of each brand and their types |
+| `lib/pages.ts` | Page titles and descriptions for search engines |
 | `styles/` | CSS. Colours and spacing are at the top of `base.css`. |
-| `public/images/` | Images |
+| `public/images/` | Images. Product pictures are in `products/<brand>/`. |
+
+## Products
+Pages go brand → product → type, for example `/products/castrol/edge/5w-30-a5-b5`.
+To add a product or a type, edit `lib/products.ts` and put its picture (800 × 679, white background) in
+`public/images/products/<brand>/`, named `<product>.webp` or `<product>-<type>.webp`.
+The pages, links and sitemap are made automatically.
 
 ## Design rules
 - Home page and footer are the client-approved design: its own stylesheet rules are in `styles/reference.css` (do not edit), our few changes in `styles/reference-fit.css`. Animations use Swiper and GSAP (`components/home/HomeScripts.tsx`). Fonts DM Sans and Mona Sans.
 - The header and Castrol strip are our own and stay as they are.
-- Every inner page: banner, then image and text.
+- Inner pages start with a title banner.
 
 ## Before launch
+- [ ] Confirm the product list, and permission to use the Castrol, Varta and Firestone pictures.
+- [ ] Replace the Nova air filter render and cartridge filter drawing with real photos.
 - [ ] Replace the sample news items and their placeholder summary with real articles.
 - [ ] Confirm the approved home page wording: "distributo", "diest", "word-wide" and the "40k+ customers" figure (the counter says 100+ clients).
 - [ ] Confirm the brand spelling (Firestone / Firstone) and that Nova means filters.

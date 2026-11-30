@@ -11,20 +11,15 @@ import { nav, site } from '@/lib/content';
 export default function Header() {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdown, setDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  const close = () => {
-    setMenuOpen(false);
-    setDropdown(null);
-  };
+  const close = () => setMenuOpen(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       close();
-      (document.activeElement as HTMLElement | null)?.blur();
     };
     const onClick = (event: MouseEvent) => {
       if (!(event.target as Element).closest('.header, .drawer, .drawer-shade')) close();
@@ -40,7 +35,7 @@ export default function Header() {
     };
   }, []);
 
-  /** Closes the menus after a link is chosen (and releases focus so dropdowns hide). */
+  /** Closes the side panel after a link is chosen. */
   const choose = (event: ReactMouseEvent<HTMLElement>) => {
     event.currentTarget.blur();
     close();
@@ -59,32 +54,10 @@ export default function Header() {
         <nav className="nav" id="nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
-              <li key={item.id} className={`nav__item${item.menu ? ' has-menu' : ''}${dropdown === item.id ? ' is-open' : ''}`}>
+              <li key={item.id} className="nav__item">
                 <Link className={`nav__link${isActive(item.href) ? ' is-active' : ''}`} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={choose}>
                   {item.label}
                 </Link>
-                {item.menu && (
-                  <>
-                    <button className="nav__toggle" type="button" aria-expanded={dropdown === item.id} aria-label={`Open ${item.label} menu`} onClick={() => setDropdown(dropdown === item.id ? null : item.id)}>
-                      <Icon name="down" />
-                    </button>
-                    <ul className="menu">
-                      {item.menu.map((entry) => (
-                        <li key={entry.href}>
-                          <Link href={entry.href} onClick={choose}>
-                            <span className="menu__icon">
-                              <Icon name={entry.icon} />
-                            </span>
-                            <span>
-                              <b>{entry.label}</b>
-                              {entry.note && <small>{entry.note}</small>}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
               </li>
             ))}
           </ul>

@@ -23,12 +23,6 @@
 .drawer__row { display: flex; align-items: center; border-bottom: 1px solid rgb(255 255 255 / .12); }
 .drawer__row a { flex: 1; padding: 11px 0; color: #fff; font-weight: 600; }
 .drawer__row a.is-active { color: #00c468; }
-.drawer__row button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #fff; cursor: pointer; }
-.drawer__row button .ic { width: 16px; height: 16px; transition: transform .25s; }
-.is-expanded .drawer__row button .ic { transform: rotate(180deg); }
-.drawer__sub { display: none; }
-.is-expanded .drawer__sub { display: block; }
-.drawer__sub a { display: block; padding: 9px 0 9px 18px; border-bottom: 1px solid rgb(255 255 255 / .08); }
 
 .drawer__contact { margin-top: 30px; }
 .drawer__contact > div { margin-top: 14px; }
