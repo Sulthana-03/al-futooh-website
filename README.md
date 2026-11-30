@@ -37,4 +37,4 @@ Next.js (App Router), React and TypeScript. English only.
 - [ ] Confirm the map pin is on the correct building (`mapPin` in `lib/content.ts`).
 - [ ] Add the social media addresses (`social` in `lib/home-content.ts`), working hours, privacy policy and terms.
 - [ ] Connect the enquiry form to a server or form service (it now opens the visitor's email app).
-- [ ] When the domain is known: add a sitemap and a social sharing image.
+- [ ] When the company domain is live: change `site.url` in `lib/content.ts` (used by the sitemap, search results and link previews) and submit `/sitemap.xml` to Google Search Console.

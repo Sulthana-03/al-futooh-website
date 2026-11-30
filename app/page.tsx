@@ -11,7 +11,7 @@ import SubsidiarySection from '@/components/home/SubsidiarySection';
 import VideoSection from '@/components/home/VideoSection';
 import { pageMetadata } from '@/lib/pages';
 
-export const metadata: Metadata = pageMetadata('', 'Licensed Castrol distributor in Kuwait since 2001, with Varta batteries, Nova filters and Firestone tyres.');
+export const metadata: Metadata = pageMetadata('', 'Al Futooh International Group is a licensed Castrol distributor in Kuwait since 2001, supplying Varta batteries, Nova filters and Firestone tyres.', '/');
 
 /** The client-approved home page, section for section. */
 export default function HomePage() {

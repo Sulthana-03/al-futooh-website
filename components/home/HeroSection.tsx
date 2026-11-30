@@ -16,7 +16,9 @@ export default function HeroSection() {
       </div>
       <div className="swiper banner-active">
         <div className="swiper-wrapper">
-          {heroSlides.map((slide) => {
+          {heroSlides.map((slide, i) => {
+            // one main heading per page
+            const Title = i === 0 ? 'h1' : 'h2';
             return (
               <div className="swiper-slide" key={slide.image}>
                 <div className="hero-height">
@@ -25,7 +27,7 @@ export default function HeroSection() {
                     <div className="row">
                       <div className="col-lg-12">
                         <div className="hero-content">
-                          <h1>{slide.title}</h1>
+                          <Title>{slide.title}</Title>
                           <p className="hero-text">{heroText}</p>
                         </div>
                         <div className="hero-button">

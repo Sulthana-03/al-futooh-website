@@ -20,7 +20,7 @@ const findBrand = (slug: string) => brands.find((b) => b.slug === slug) ?? notFo
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const brand = findBrand(slug);
-  return pageMetadata(brand.name, brand.short);
+  return pageMetadata(brand.name, `${brand.short} Supplied in Kuwait by Al Futooh International Group.`, `/products/${brand.slug}`);
 }
 
 export default async function BrandPage({ params }: Props) {

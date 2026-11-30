@@ -5,6 +5,8 @@ import type { IconName } from '@/components/ui/Icon';
 
 export const site = {
   name: 'Al Futooh International Group',
+  /** The public web address, used by search engines and link previews. Change it when the company domain is live. */
+  url: 'https://al-futooh-website-seven.vercel.app',
   year: 2026,
   phones: [
     { display: '(965) 2481 8180', tel: '+96524818180' },
@@ -192,14 +194,7 @@ export const nav: NavItem[] = [
       { label: 'Contact & location', href: '/#contact', icon: 'pin' as IconName },
     ],
   },
-  {
-    id: 'about', label: 'About Us', href: '/about',
-    menu: [
-      { label: 'Mission', href: '/about#mission', icon: 'shield' as IconName },
-      { label: 'Vision', href: '/about#vision', icon: 'globe' as IconName },
-      { label: 'Values', href: '/about#values', icon: 'heart' as IconName },
-    ],
-  },
+  { id: 'about', label: 'About Us', href: '/about' },
   {
     id: 'products', label: 'Products', href: '/products',
     menu: brands.map((b) => ({ label: b.name, note: b.tag, href: `/products/${b.slug}`, icon: b.icon })),

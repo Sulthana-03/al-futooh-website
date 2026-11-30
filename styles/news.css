@@ -15,8 +15,8 @@
 .article__body { display: grid; grid-template-columns: 1fr 3fr; gap: 24px 40px; max-width: 940px; margin: 64px auto 0; }
 .article__quote { width: 106px; justify-self: center; color: #18a957; }
 .article__meta { color: var(--muted); font-size: .9rem; }
-.article__body h2 { margin-top: 6px; padding-bottom: 24px; border-bottom: 3px solid var(--ink); font-weight: 700; }
-.article__body h2 + p { margin-top: 30px; }
+.article__body h1 { margin-top: 6px; font-size: clamp(1.6rem, 2.6vw, 2.15rem); padding-bottom: 24px; border-bottom: 3px solid var(--ink); font-weight: 700; }
+.article__body h1 + p { margin-top: 30px; }
 .article__body p:not(.article__meta) { margin-bottom: 18px; color: var(--muted); line-height: 1.9; }
 .article__body .btn { margin-top: 18px; }
 

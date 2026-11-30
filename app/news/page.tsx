@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/pages';
 
 import '@/styles/news.css';
 
-export const metadata: Metadata = pageMetadata('News', 'Announcements and events from the group.');
+export const metadata: Metadata = pageMetadata('News', 'News, announcements and events from Al Futooh International Group and its brands in Kuwait.', '/news');
 
 export default function NewsPage() {
   return (

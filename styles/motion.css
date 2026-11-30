@@ -19,7 +19,3 @@ a.card:hover .card__img { transform: scale(1.04); }
 .btn:hover .ic--arrow, a.card:hover .more .ic { transform: translateX(3px); }
 .logos li { transition: border-color .2s, box-shadow .2s; }
 .logos li:hover { border-color: var(--green-bright); box-shadow: var(--shadow); }
-
-@media (prefers-reduced-motion: reduce) {
-  .banner__content { animation: none; }
-}

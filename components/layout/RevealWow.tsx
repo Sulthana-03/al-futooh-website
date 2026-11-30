@@ -8,7 +8,6 @@ export default function RevealWow() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const elements = [...document.querySelectorAll<HTMLElement>('.ref .wow')];
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {

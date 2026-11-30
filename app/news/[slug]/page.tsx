@@ -21,7 +21,7 @@ const findNews = (slug: string) => news.find((item) => item.slug === slug) ?? no
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = findNews((await params).slug);
-  return pageMetadata(item.title, item.text[0]);
+  return pageMetadata(item.title, item.text[0], `/news/${item.slug}`);
 }
 
 export default async function NewsArticlePage({ params }: Props) {
@@ -31,7 +31,7 @@ export default async function NewsArticlePage({ params }: Props) {
 
   return (
     <>
-      <CenterBanner title="News and Events" image="news/show" target="article" />
+      <CenterBanner title="News and Events" image="news/show" target="article" heading={false} />
       <article className="section" id="article">
         <div className="wrap article">
           <figure className={`article__picture${tall ? ' is-tall' : ''}`}>
@@ -45,7 +45,7 @@ export default async function NewsArticlePage({ params }: Props) {
               <p className="article__meta">
                 {item.tag} · {item.date}
               </p>
-              <h2>{item.title}</h2>
+              <h1>{item.title}</h1>
               {item.text.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

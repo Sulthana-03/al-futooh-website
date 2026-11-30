@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/pages';
 
 import '@/styles/subsidiaries.css';
 
-export const metadata: Metadata = pageMetadata('Subsidiaries', 'Auto Quest, Health Quest, Khida and Technobat.');
+export const metadata: Metadata = pageMetadata('Subsidiaries', 'Meet our companies in Kuwait: Auto Quest car care, Health Quest healthy food, Khida priority fuelling and Technobat construction.', '/subsidiaries');
 
 export default function SubsidiariesPage() {
   return (

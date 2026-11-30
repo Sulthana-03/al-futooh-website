@@ -40,7 +40,3 @@ button { cursor: pointer; }
 @media (max-width: 700px) {
   :root { --section: 52px; --header: 84px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-}

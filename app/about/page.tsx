@@ -8,7 +8,7 @@ import SplitRow from '@/components/ui/SplitRow';
 import { intro, purpose } from '@/lib/content';
 import { pageMetadata } from '@/lib/pages';
 
-export const metadata: Metadata = pageMetadata('About Us', intro.text);
+export const metadata: Metadata = pageMetadata('About Us', 'Learn about Al Futooh International Group in Kuwait: our story since 2001, our mission, our vision and the values behind our businesses.', '/about');
 
 export default function AboutPage() {
   return (

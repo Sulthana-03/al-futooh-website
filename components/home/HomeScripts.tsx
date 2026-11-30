@@ -55,9 +55,8 @@ export default function HomeScripts() {
     cleanups.push(() => sliders.forEach((s) => s.destroy(true, true)));
 
     /* ---------- smooth scrolling ---------- */
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let smoother: ScrollSmoother | undefined;
-    if (!calm) {
+    {
       document.documentElement.classList.add('is-smooth');
       smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 2, effects: true, smoothTouch: 0.1, normalizeScroll: false, ignoreMobileResize: true });
       // arriving with a section in the address, such as /#news

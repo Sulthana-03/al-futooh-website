@@ -8,10 +8,9 @@ import { pageMetadata } from '@/lib/pages';
 
 import '@/styles/contact.css';
 
-export const metadata: Metadata = pageMetadata('Contact Us', `Call, email or visit us in ${site.area}.`);
+export const metadata: Metadata = pageMetadata('Contact Us', `Call, WhatsApp, email or visit Al Futooh International Group in ${site.area}. Send us your enquiry.`, '/contact');
 
 export default function ContactPage() {
-
   return (
     <>
       <PageBanner title="Contact Us" image="about/battery" />
@@ -57,19 +56,23 @@ export default function ContactPage() {
                   ))}
                 </div>
               </li>
+              <li>
+                <span className="badge">
+                  <Icon name="wa" />
+                </span>
+                <div>
+                  <b>WhatsApp</b>
+                  <p>
+                    <a href={site.whatsapp} target="_blank" rel="noopener">
+                      Chat with our team
+                    </a>
+                  </p>
+                </div>
+              </li>
             </ul>
             <a className="btn btn--ghost" href={site.mapUrl} target="_blank" rel="noopener">
               Open in Google Maps <Icon name="up-right" />
             </a>
-            <div className="contact__map" id="map">
-              <iframe
-                title="Map showing our office"
-                src={`https://maps.google.com/maps?q=${site.mapPin}&z=17&hl=en&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
           </div>
           <EnquiryForm />
         </div>
