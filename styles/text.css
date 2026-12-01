@@ -6,6 +6,10 @@
 @media (min-width: 768px) {
   .ref .about-text,        /* home: company introduction */
   .split p,                /* about and product pages: text beside a picture */
-  .purpose__pair p,        /* about page: mission and vision */
   .article__body p:not(.article__meta) { text-align: justify; }
+}
+
+/* mission and vision sit side by side: too narrow to justify below laptop width */
+@media (min-width: 1024px) {
+  .purpose__pair p { text-align: justify; }
 }
