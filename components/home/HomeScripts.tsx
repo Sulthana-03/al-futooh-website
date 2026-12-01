@@ -62,13 +62,15 @@ export default function HomeScripts() {
       }),
     );
 
-    /* ---------- same headline height on every slide, so the button never moves ---------- */
-    const titles = [...document.querySelectorAll<HTMLElement>('.hero-content :is(h1, h2)')];
-    const level = () => {
-      titles.forEach((t) => (t.style.minHeight = ''));
-      const tallest = Math.max(...titles.map((t) => t.offsetHeight));
-      titles.forEach((t) => (t.style.minHeight = `${tallest}px`));
-    };
+    /* ---------- same headline height on every slide, so the button never moves; the same for the
+       "Our Services" descriptions, so pills and "Read More" sit at the same place on every card ---------- */
+    const groups = ['.hero-content :is(h1, h2)', '.service-box-items .content > p'].map((selector) => [...document.querySelectorAll<HTMLElement>(selector)]);
+    const level = () =>
+      groups.forEach((group) => {
+        group.forEach((element) => (element.style.minHeight = ''));
+        const tallest = Math.max(...group.map((element) => element.offsetHeight));
+        group.forEach((element) => (element.style.minHeight = `${tallest}px`));
+      });
     level();
     document.fonts.ready.then(level);
     window.addEventListener('resize', level);
