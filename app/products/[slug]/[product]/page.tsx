@@ -60,7 +60,14 @@ export default async function ProductPage({ params }: Props) {
           </div>
         ) : (
           <div className="wrap rows">
-            <SplitRow variant="contain" eager image={{ src: productImage(brand.slug, item.slug), width: 800, height: 679, alt: item.name }} title={item.name} paragraphs={[item.short]}>
+            <SplitRow
+              variant="contain"
+              eager
+              image={{ src: productImage(brand.slug, item.slug), width: 800, height: 679, alt: item.name }}
+              title={item.name}
+              paragraphs={[item.short, ...(item.kind ? [`Type: ${item.kind}`] : []), ...(item.features ? ['Key features:'] : [])]}
+              points={item.features}
+            >
               <Link className="btn btn--solid" href="/contact#enquiry">
                 Enquire about this product <Icon name="arrow" />
               </Link>

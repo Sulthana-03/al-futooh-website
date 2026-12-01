@@ -7,7 +7,8 @@
  *   public/images/products/<brand>/<product>-<type>.webp
  *
  * Sources: Castrol names, specifications and pictures from castrol.com (Arabia); Varta and Firestone from
- * those brands' sites. Nova: the oil filter is cut from the company's Nova artwork, the air filter is a 3D
+ * those brands' sites. Their features are summarised from those sites; the Destination LE3 and all Nova
+ * features are general wording that still needs checking. Nova: the oil filter is cut from the company's Nova artwork, the air filter is a 3D
  * render and the cartridge filter a drawing (replace both with real photos).
  * Before launch the company must confirm what it sells, and that it may use the brands' pictures.
  */
@@ -23,6 +24,9 @@ export type Product = {
   slug: string;
   name: string;
   short: string;
+  /** shown on the product's own page, for products without types */
+  kind?: string;
+  features?: string[];
   types?: ProductType[];
 };
 
@@ -71,19 +75,49 @@ export const catalogue: Record<string, Product[]> = {
     },
   ],
   varta: [
-    { slug: 'dynamic-agm', name: 'VARTA Dynamic AGM', short: 'For cars with start-stop systems and high power needs.' },
-    { slug: 'dynamic-efb', name: 'VARTA Dynamic EFB', short: 'For cars with entry-level start-stop systems.' },
-    { slug: 'dynamic-sli', name: 'VARTA Dynamic SLI', short: 'Dependable starting power for cars without start-stop.' },
+    { slug: 'dynamic-agm', name: 'VARTA Dynamic AGM', short: 'For cars with start-stop systems and high power needs.',
+      kind: 'AGM battery, 12 V',
+      features: ['For advanced start-stop systems', 'For vehicles with the highest energy demands', 'Three times the cycle life of a conventional battery', 'Suits modern hybrids and cars with many onboard electrics', 'Meets original equipment (OE) standards', 'Formerly called Silver Dynamic AGM'],
+    },
+    { slug: 'dynamic-efb', name: 'VARTA Dynamic EFB', short: 'For cars with entry-level start-stop systems.',
+      kind: 'EFB (Enhanced Flooded Battery), 12 V',
+      features: ['For start-stop vehicles with standard electronics', 'Twice the lifespan of a conventional battery', 'Strong, consistent starting power', 'Suited to city traffic and long drives', 'Meets original equipment (OE) standards', 'Formerly called Silver Dynamic EFB'],
+    },
+    { slug: 'dynamic-sli', name: 'VARTA Dynamic SLI', short: 'Dependable starting power for cars without start-stop.',
+      kind: 'Starter battery (SLI), 12 V',
+      features: ['For conventional vehicles without start-stop', 'Covers basic electrical needs', 'Dependable starting power', 'Designed for everyday driving', 'Size and capacity matched to your vehicle'],
+    },
   ],
   nova: [
-    { slug: 'oil-filters', name: 'Nova Oil Filters', short: 'Help keep engine oil clean between services.' },
-    { slug: 'air-filters', name: 'Nova Air Filters', short: 'Help keep dust and dirt out of the engine.' },
-    { slug: 'cartridge-filters', name: 'Nova Cartridge Filters', short: 'Replaceable pleated filter elements.' },
+    { slug: 'oil-filters', name: 'Nova Oil Filters', short: 'Help keep engine oil clean between services.',
+      kind: 'Spin-on oil filter',
+      features: ['Traps dirt and metal particles in the engine oil', 'Helps protect moving engine parts', 'Helps keep oil flowing cleanly between services', 'Best replaced at each oil change', 'Chosen to match your vehicle'],
+    },
+    { slug: 'air-filters', name: 'Nova Air Filters', short: 'Help keep dust and dirt out of the engine.',
+      kind: 'Panel air filter',
+      features: ['Pleated paper to catch dust and dirt', 'Helps protect the engine from abrasive particles', 'Supports steady airflow to the engine', 'Best checked at every service', 'Chosen to match your vehicle'],
+    },
+    { slug: 'cartridge-filters', name: 'Nova Cartridge Filters', short: 'Replaceable pleated filter elements.',
+      kind: 'Cartridge filter element',
+      features: ['Replaceable pleated filter element', 'Large filtering surface in a compact shape', 'Helps keep impurities out of the system', 'Replaced without changing the housing', 'Chosen to match your vehicle'],
+    },
   ],
   firestone: [
-    { slug: 'roadhawk-2', name: 'Firestone Roadhawk 2', short: 'Touring tyres for everyday passenger cars.' },
-    { slug: 'firehawk-sport', name: 'Firestone Firehawk Sport', short: 'Sporty tyres with responsive handling.' },
-    { slug: 'destination-le3', name: 'Firestone Destination LE3', short: 'Tyres for SUVs and crossovers.' },
-    { slug: 'vanhawk-3', name: 'Firestone Vanhawk 3', short: 'Durable tyres for vans and light commercial use.' },
+    { slug: 'roadhawk-2', name: 'Firestone Roadhawk 2', short: 'Touring tyres for everyday passenger cars.',
+      kind: 'Touring tyre for passenger cars',
+      features: ['Strong grip on wet roads', 'Longer mileage than the previous Roadhawk', 'Lower rolling resistance to help save fuel or energy', 'Designed for electric vehicles too', 'Wide shoulder tread design', 'Many sipes in the tread pattern'],
+    },
+    { slug: 'firehawk-sport', name: 'Firestone Firehawk Sport', short: 'Sporty tyres with responsive handling.',
+      kind: 'Sports tyre for passenger cars',
+      features: ['Sharp steering response', 'Outstanding grip in wet conditions', 'Excellent braking on dry roads', 'Asymmetric, sporty profile', 'High-performance steel reinforcement'],
+    },
+    { slug: 'destination-le3', name: 'Firestone Destination LE3', short: 'Tyres for SUVs and crossovers.',
+      kind: 'Tyre for SUVs and crossovers',
+      features: ['Made for everyday road driving', 'All-season tread design', 'Comfortable ride on long journeys', 'Stable handling for taller vehicles', 'Size matched to your vehicle'],
+    },
+    { slug: 'vanhawk-3', name: 'Firestone Vanhawk 3', short: 'Durable tyres for vans and light commercial use.',
+      kind: 'Summer tyre for vans',
+      features: ['Longer mileage than the previous Vanhawk', 'Lower rolling resistance to help save fuel or energy', 'Shorter braking distance on wet roads', 'Designed for electric vans too', 'Built for durable, everyday delivery work'],
+    },
   ],
 };
