@@ -1,9 +1,11 @@
 /*
  * Justified text only where it reads well: long paragraphs in a wide column.
  * Cards, short lines and phone screens stay left-aligned (or centred), so no wide gaps open between words.
+ * Words are never split with a hyphen at the end of a line.
  */
 @media (min-width: 768px) {
   .ref .about-text,        /* home: company introduction */
   .split p,                /* about and product pages: text beside a picture */
-  .article__body p:not(.article__meta) { text-align: justify; hyphens: auto; }
+  .purpose__pair p,        /* about page: mission and vision */
+  .article__body p:not(.article__meta) { text-align: justify; }
 }

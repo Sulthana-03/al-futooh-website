@@ -15,9 +15,9 @@
 .sub__tags { position: absolute; z-index: 1; inset: auto 14px 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 .sub__tags li { padding: 4px 12px; border: 1px solid rgb(255 255 255 / .45); border-radius: 99px; background: rgb(255 255 255 / .16); color: #fff; font-size: .76rem; font-weight: 700; backdrop-filter: blur(6px); }
 
-.sub__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 20px 24px; }
+.sub__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 18px 24px; }
 .sub__body h3 { font-size: 1.3rem; font-weight: 800; }
-.sub__body p { color: var(--muted); font-size: .92rem; line-height: 1.75; }
+.sub__body p { color: var(--muted); font-size: .88rem; line-height: 1.8; text-align: justify; text-wrap: pretty; }
 .sub__button { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-top: auto; padding: 6px 6px 6px 22px; border: 1px solid var(--green); border-radius: 99px; color: var(--green); font-size: .9rem; font-weight: 800; transition: background-color .25s, color .25s; }
 .sub__button span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; transition: background-color .25s, color .25s; }
 .sub__button .ic { width: 16px; height: 16px; }
