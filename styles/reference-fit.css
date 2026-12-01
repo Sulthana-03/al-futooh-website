@@ -61,3 +61,9 @@ html.is-smooth #smooth-content { padding-top: var(--header); }
 
 /* the moving labels also wait for the loading screen to finish */
 html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-state: paused; }
+
+/* footer: much quicker than the approved design, so it has settled almost as soon as it is seen */
+.ref .footer-section .animated { -webkit-animation-duration: .45s; animation-duration: .45s; }
+
+/* back to top: slides in quickly (0.15s instead of 0.4s) */
+.ref .back-to-top { transition-duration: .15s; }

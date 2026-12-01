@@ -5,6 +5,5 @@
 @media (min-width: 768px) {
   .ref .about-text,        /* home: company introduction */
   .split p,                /* about and product pages: text beside a picture */
-  .sub__text p,            /* subsidiaries */
   .article__body p:not(.article__meta) { text-align: justify; hyphens: auto; }
 }

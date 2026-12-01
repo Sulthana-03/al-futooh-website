@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node scripts/fix-export.mjs",
+    "start": "firebase emulators:start --only hosting --project demo-site",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

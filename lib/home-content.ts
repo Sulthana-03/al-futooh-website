@@ -1,5 +1,5 @@
 /**
- * Text and pictures of the home page, taken word for word from the client-approved design.
+ * Text and pictures of the home page, taken from the client-approved design (spelling and grammar corrected).
  */
 
 export const heroSlides = [
@@ -25,18 +25,18 @@ export const company = {
   tagline: 'Driving Excellence, Building Trust',
   eyebrow: 'About Our Company',
   title: 'Al Futooh International Group',
-  text: 'Al-Futooh International Group has uniquely positioned itself in the heart of the world’s most prolific hydrocarbons provinces as a young and growing licensed distributo for Castrol products in Kuwait. The Group has enjoyed fluid growth, smooth success, accelerated progress and top notch performance in a market that has responded positively to its products & services. The foundation of Al-Futooh International Group was laid when it started operation as a licensed distributor for Castrol lubricants in Kuwait. Established in 2001, Al Futooh International Group is also diversified into Health Quest, the food station for healthy diest food and Auto Quest, the one stop shop for car care.',
+  text: 'Al Futooh International Group has uniquely positioned itself in the heart of the world’s most prolific hydrocarbon provinces as a young and growing licensed distributor for Castrol products in Kuwait. The Group has enjoyed fluid growth, smooth success, accelerated progress and top-notch performance in a market that has responded positively to its products & services. The foundation of Al Futooh International Group was laid when it started operation as a licensed distributor for Castrol lubricants in Kuwait. Established in 2001, Al Futooh International Group has also diversified into Health Quest, the food station for healthy diet food and Auto Quest, the one-stop shop for car care.',
   highlightsTitle: 'Our Company Highlights',
-  highlightsText: '2001 Established Year. Building trust and excellence since 2001',
+  highlightsText: 'Established in 2001. Building trust and excellence ever since.',
   brandsTitle: '4 Trusted Brands',
-  brandsText: 'Castrol, VARTA Battery, Nova , Firestone',
+  brandsText: 'Castrol, VARTA Battery, Nova, Firestone',
   promise: 'Delivers quality automotive products and reliable solutions through trusted brands like Castrol, VARTA Battery, Nova and Firestone. Committed to quality, performance and customer satisfaction.',
 };
 
 export const services = {
   eyebrow: 'Our Services',
   title: ['Get Our Comprehensive', 'Service Offerings'],
-  customers: 'We have 40k+ customers word-wide',
+  customers: 'We have 40k+ customers worldwide',
   items: [
     {
       name: 'Castrol', slug: 'castrol', image: 'brand-castrol',
@@ -55,7 +55,7 @@ export const services = {
     },
     {
       name: 'Firestone', slug: 'firestone', image: 'brand-firestone',
-      text: 'Firestone is a globally recognized tyre brand, delivering high-performance tyres designed for safety, durability, superior grip and a smooth driving experience.',
+      text: 'Firestone is a globally recognised tyre brand, delivering high-performance tyres designed for safety, durability, superior grip and a smooth driving experience.',
       points: ['High Grip', 'Safe Driving'],
     },
   ],
@@ -79,16 +79,16 @@ export const divisions = {
     { name: 'Health Quest', slug: 'health-quest', text: 'Healthy food and diet-focused food services.' },
     { name: 'Auto Quest', slug: 'auto-quest', text: 'Automotive care, oil changes, vehicle check-ups and servicing.' },
     { name: 'Technobat', slug: 'technobat', text: 'Construction and technical solutions.' },
-    { name: 'Khida', slug: 'khida', text: 'Exclusive fuel-up service; described as an associate of ALFIG.' },
+    { name: 'Khida', slug: 'khida', text: 'Exclusive fuel-up service by an associate of ALFIG.' },
   ],
 };
 
 export const stories = {
   eyebrow: 'Blog & News',
   title: 'Featured news and insights',
-  excerpt: 'Through a combination of data-driven insights and innovative approaches, work closely with you to develop',
+  excerpt: 'Through a combination of data-driven insights and innovative approaches, we work closely with you to develop solutions that fit your needs.',
   items: [
-    { image: 'news-1', slug: 'automotive-portfolio', title: 'ALFIG Strengthens Its Automotive Product Portfolio', hoverTitle: 'AutoQuest Expands Its Automotive Service Experience' },
+    { image: 'news-1', slug: 'automotive-portfolio', title: 'ALFIG Strengthens Its Automotive Product Portfolio', hoverTitle: 'Auto Quest Expands Its Automotive Service Experience' },
     { image: 'news-2', slug: 'brand-partnerships', title: 'ALFIG Highlights Its Trusted Global Brand Partnerships', hoverTitle: 'ALFIG Highlights Its Trusted Global Brand Partnerships' },
     { image: 'news-3', slug: 'quality-and-innovation', title: 'Driving Excellence Through Quality and Innovation', hoverTitle: 'Driving Excellence Through Quality and Innovation' },
   ],

@@ -6,9 +6,18 @@ Next.js (App Router), React and TypeScript. English only.
     npm install
     npm run dev       # development, http://localhost:3000
 
-    npm run build     # production build
-    npm start         # run the production build
+    npm run build     # writes the whole website as plain files to out/
+    npm start         # preview out/ with Firebase's local server (needs the Firebase CLI)
     npm run lint      # type check
+
+## Hosting (Firebase, free Spark plan)
+The site is a static export: no server is needed. `firebase.json` holds the redirects and caching rules.
+
+    firebase login
+    npm run build
+    firebase deploy --only hosting --project <your-project-id>
+
+Pictures are not resized by a server, so save new ones at about the size they are shown (WebP).
 
 ## Folders
 | Folder | What is inside |
@@ -40,7 +49,7 @@ The pages, links and sitemap are made automatically.
 - [ ] Confirm the product list, and permission to use the Castrol, Varta and Firestone pictures.
 - [ ] Replace the Nova air filter render and cartridge filter drawing with real photos.
 - [ ] Replace the sample news items and their placeholder summary with real articles.
-- [ ] Confirm the approved home page wording: "distributo", "diest", "word-wide" and the "40k+ customers" figure (the counter says 100+ clients).
+- [ ] Confirm the "40k+ customers" figure on the home page (the counter says 100+ clients).
 - [ ] Confirm the brand spelling (Firestone / Firstone) and that Nova means filters.
 - [ ] Confirm the TÜV SÜD ISO 9001 badge is valid for the company.
 - [ ] Add the real Dubai website address (it currently opens castrol.com).

@@ -6,7 +6,7 @@ import type { IconName } from '@/components/ui/Icon';
 export const site = {
   name: 'Al Futooh International Group',
   /** The public web address, used by search engines and link previews. Change it when the company domain is live. */
-  url: 'https://al-futooh-website-seven.vercel.app',
+  url: 'https://al-futooh-website.web.app',
   year: 2026,
   phones: [
     { display: '(965) 2481 8180', tel: '+96524818180' },
@@ -59,49 +59,29 @@ export const brands = [
     slug: 'castrol', name: 'Castrol', tag: 'Engine oil', icon: 'drop' as IconName,
     short: 'Engine oils and lubricants for cars, trucks and marine engines.',
     banner: 'banners/banner-2',
-    about: [
-      'Al Futooh International Group is a licensed distributor of Castrol lubricants in Kuwait, and has been since 2001.',
-      'The range is designed to protect engines, improve performance and keep vehicles running reliably, from passenger cars to commercial fleets, trucks and marine engines.',
-    ],
-    points: ['Engine protection', 'Advanced lubricants', 'Cars, trucks and marine'],
   },
   {
     slug: 'varta', name: 'Varta Battery', tag: 'Batteries', icon: 'bolt' as IconName,
     short: 'Long-lasting starter batteries for everyday and heavy use.',
     banner: 'banners/banner-4',
-    about: [
-      'Varta batteries give dependable starting power and consistent performance for everyday driving.',
-      'We supply drivers and fleets, with help choosing the right battery for each vehicle.',
-    ],
-    points: ['Reliable starting power', 'Consistent performance', 'Everyday and heavy use'],
   },
   {
     slug: 'nova', name: 'Nova', tag: 'Filters', icon: 'spray' as IconName,
     short: 'Automotive filters for cleaner running and engine care.',
     banner: 'about/workshop',
-    about: [
-      'Nova automotive filters support cleaner engine performance and dependable operation.',
-      'Effective filtration helps protect the engine between services.',
-    ],
-    points: ['Automotive filters', 'Effective filtration', 'Engine care'],
   },
   {
     slug: 'firestone', name: 'Firestone', tag: 'Tyres', icon: 'tyre' as IconName,
     short: 'Tyres built for grip, comfort and long mileage.',
     banner: 'hero/parts',
-    about: [
-      'Firestone is a globally recognised tyre brand, known for safety, durability and grip.',
-      'The tyres are built for everyday roads and a smooth driving experience.',
-    ],
-    points: ['Strong grip', 'Safe driving', 'Long mileage'],
   },
 ];
 
-/** site: the company's web address (empty shows "Enquire now"). logo: a picture under public/images without ".webp" (empty shows the photo). */
+/** site: the company's web address, opened by its "Visit" button (empty opens the Contact page). logo: a picture under public/images without ".webp" (empty shows the photo). */
 export const subsidiaries = [
   {
     slug: 'auto-quest', name: 'Auto Quest', tags: ['Car care', 'Servicing'],
-    site: '', logo: '', focus: '50% 18%',
+    site: 'https://autoquestkw.com/', logo: '', focus: '50% 18%',
     short: 'A one-stop car care service for oil changes, checks and upkeep.',
     about: 'Auto Quest is the group’s one-stop shop for car care: oil changes, vehicle check-ups and routine servicing in one visit.',
   },
@@ -129,37 +109,44 @@ export const subsidiaries = [
 /**
  * All news, newest first. Each one has its own page at /news/<slug>.
  * "text" is one string per paragraph. The wording is sample text: replace it with the real articles.
+ * "focus" (optional) says which part of the picture to keep, as in CSS object-position.
  */
 export const news = [
   {
     slug: 'new-season-supply', tag: 'Announcement', date: '12 Nov 2026', image: 'banners/banner-1', width: 1100, height: 325,
     title: 'Group strengthens its stock and supply for the new season',
-    text: ['More lubricants, batteries and tyres are available to meet growing demand across the region.'],
+    text: ['More lubricants, batteries and tyres are available to meet growing demand across the region. The wider stock helps drivers, workshops and fleet owners find what they need in one place and plan their servicing with confidence. Our team can help you choose the right product for each vehicle and arrange supply to suit your schedule.'],
+    focus: 'left center',
   },
   {
     slug: 'automotive-show', tag: 'Event', date: '28 Oct 2026', image: 'news/show', width: 900, height: 532,
     title: 'Meet our team at the regional automotive show',
-    text: ['Visit our team to see the product range and talk about supply for your business.'],
+    text: ['Visit our team to see the product range and talk about supply for your business. It is a chance to see our lubricants, batteries, filters and tyres up close and to ask about the right choice for your vehicles. Our team will be glad to discuss regular orders, fleet requirements and the support we offer to workshops and retailers.'],
+    focus: 'center',
   },
   {
     slug: 'partner-workshops', tag: 'Company', date: '05 Oct 2026', image: 'news/workshop', width: 900, height: 600,
     title: 'New partner workshop programme launched',
-    text: ['A programme for workshops that want dependable products and support from one supplier.'],
+    text: ['A programme for workshops that want dependable products and support from one supplier. The programme brings together genuine products, consistent stock and attentive service, so workshops can look after their customers with confidence. Partners can ask our team about product selection and delivery.'],
+    focus: 'center',
   },
   {
     slug: 'automotive-portfolio', tag: 'Company', date: '23 Jan 2026', image: 'home/news-1', width: 392, height: 509,
     title: 'ALFIG Strengthens Its Automotive Product Portfolio',
-    text: ['Al Futooh International Group continues to build its automotive range around trusted names: Castrol lubricants, VARTA batteries, Nova filters and Firestone tyres.'],
+    text: ['Al Futooh International Group continues to build its automotive range around trusted names: Castrol lubricants, VARTA batteries, Nova filters and Firestone tyres. Bringing these ranges together means customers can look after the oil, power, filtration and tyres of a vehicle through a single supplier. Genuine products stay the focus.'],
+    focus: 'center',
   },
   {
     slug: 'brand-partnerships', tag: 'Partnership', date: '23 Jan 2026', image: 'home/news-2', width: 392, height: 509,
     title: 'ALFIG Highlights Its Trusted Global Brand Partnerships',
-    text: ['The group works with established global brands to bring dependable products to drivers, workshops and fleets in Kuwait.'],
+    text: ['The group works with established global brands to bring dependable products to drivers, workshops and fleets in Kuwait. These partnerships give customers access to products with a recognised name, along with local advice on choosing and using them. The group values long relationships with its brands.'],
+    focus: 'center 45%',
   },
   {
     slug: 'quality-and-innovation', tag: 'Company', date: '23 Jan 2026', image: 'home/news-3', width: 392, height: 509,
     title: 'Driving Excellence Through Quality and Innovation',
-    text: ['Quality and steady improvement guide the way the group supplies its products and runs its services.'],
+    text: ['Quality and steady improvement guide the way the group supplies its products and runs its services. From the products it chooses to the way it serves each customer, the group looks for practical ways to do its work better. This supports its automotive services and wider businesses.'],
+    focus: 'center 42%',
   },
 ];
 

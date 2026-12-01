@@ -7,7 +7,7 @@ import { social } from '@/lib/home-content';
 
 /** The company introduction as written in the approved design. */
 const about =
-  'Al-Futooh International Group has uniquely positioned itself in the heart of the world’s most prolific hydrocarbons provinces as a young and growing licensed distributo for Castrol products in Kuwait.';
+  'Al Futooh International Group has uniquely positioned itself in the heart of the world’s most prolific hydrocarbon provinces as a young and growing licensed distributor for Castrol products in Kuwait.';
 
 type Props = { open: boolean; path: string; onClose: () => void };
 

@@ -6,7 +6,7 @@ export default function PartnerLogos() {
     <ul className="logos">
       {partners.map((p) => (
         <li key={p.name}>
-          <Image src={`/images/${p.image}.webp`} width={p.w} height={p.h} alt={p.name} sizes="200px" />
+          <Image src={`/images/${p.image}.webp`} width={p.w} height={p.h} alt={p.name} style={{ maxWidth: `min(100%, ${Math.min(p.w, 256) / 1.28}px)` }} />
         </li>
       ))}
     </ul>

@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="container">
           <div className="footer-widget-wrapper-1">
             <div className="row justify-content-between">
-              <div className={column} {...wow('.2s')}>
+              <div className={column} {...wow('0s')}>
                 <div className="footer-widget-items">
                   <div className="widget-head">
                     <Link href="/">
@@ -41,10 +41,10 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className={column} {...wow('.4s')}>
+              <div className={column} {...wow('.05s')}>
                 <div className="footer-widget-items">
                   <div className="widget-head">
-                    <h3>Useful Link</h3>
+                    <h3>Useful Links</h3>
                   </div>
                   <ul className="list-area">
                     {nav
@@ -60,14 +60,14 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className={column} {...wow('.6s')}>
+              <div className={column} {...wow('.1s')}>
                 <div className="footer-widget-items">
                   <div className="widget-head">
                     <h3>Contact Us</h3>
                   </div>
                   <div className="footer-info-area">
                     <div className="footer-info-top">
-                      <div className="info-item wow fadeInUp" {...wow('.2s')}>
+                      <div className="info-item wow fadeInUp" {...wow('0s')}>
                         <div className="icon">
                           <img src="/images/home/icon-support.svg" alt="" />
                         </div>
@@ -83,7 +83,7 @@ export default function Footer() {
                           </p>
                         </div>
                       </div>
-                      <div className="info-item wow mt-3 fadeInUp" {...wow('.4s')}>
+                      <div className="info-item wow mt-3 fadeInUp" {...wow('.05s')}>
                         <div className="icon">
                           <img src="/images/home/icon-pin.svg" alt="" />
                         </div>
@@ -97,7 +97,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className={column} {...wow('.8s')}>
+              <div className={column} {...wow('.15s')}>
                 <div className="footer-widget-items">
                   <div className="footer-form-items">
                     <h3 className="subscribe-text">Location</h3>
@@ -108,7 +108,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="footer-bottom wow fadeInUp" {...wow('.3s')}>
+        <div className="footer-bottom wow fadeInUp" {...wow('0s')}>
           <div className="container">
             <p className="text-1">{`Copyright © ${site.year} ${site.name}. All Rights Reserved.`}</p>
           </div>

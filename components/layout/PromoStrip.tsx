@@ -9,7 +9,7 @@ export default function PromoStrip() {
           <path d="M0,1.5 H268 C263,22 256,50 250,71 H0 Z" fill="url(#r1560)"/><path d="M0,3 H266 " stroke="url(#h1560)" strokeWidth="1.6" fill="none"/>
           <path d="M289,1.5 H1560 V71 H287 C272,71 267,62 271,50 C276,34 282,12 289,1.5 Z" fill="url(#g1560)"/><path d="M292,3.2 H1560" stroke="url(#h1560)" strokeWidth="1.6" fill="none"/>
           <image href="/images/brand/strip-castrol.webp" x="296" y="14" width="144" height="43"/>
-          <text x="448" y="46" fill="#fff" fontFamily="Arial Narrow,Helvetica Neue,Arial,sans-serif" fontWeight="700" fontSize="23" textLength="382" lengthAdjust="spacingAndGlyphs">IT’S MORE THAN JUST OIL. IT’S LIQUID ENGINEERING.</text>
+          <text x="456" y="44" fill="#fff" style={{ fontFamily: 'var(--font-jakarta), system-ui, sans-serif' }} fontWeight="600" fontSize="22">IT’S MORE THAN JUST OIL. IT’S LIQUID ENGINEERING.</text>
           <image href="/images/brand/strip-varta.webp" x="1305" y="16" width="200" height="40"/>
         </svg>
         <svg className="strip__svg strip__m" viewBox="0 0 640 71" preserveAspectRatio="xMidYMid meet" aria-hidden="true">

@@ -19,7 +19,6 @@
 /* Grids and cards */
 .list-title { margin-bottom: 20px; }
 .list-title + .list-intro { margin: -10px 0 22px; color: var(--muted); }
-.section--follow { padding-top: 0; }
 @media (min-width: 1025px) { .grid--4.grid--3 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 1024px) { .grid--3 > :last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); } }
 .grid { display: grid; gap: 20px; }

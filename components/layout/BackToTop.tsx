@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { Fa } from '@/components/home/parts';
 
-/** Back to top button of the approved design: appears when the end of the page is reached. */
+/** Back to top button of the approved design: appears as the end of the page comes into view. */
 export default function BackToTop({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10);
+    const onScroll = () => setVisible(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 150);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

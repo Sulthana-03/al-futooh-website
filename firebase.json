@@ -1,0 +1,104 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/index.html",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/castrol.html",
+        "destination": "/products/castrol",
+        "type": 302
+      },
+      {
+        "source": "/varta.html",
+        "destination": "/products/varta",
+        "type": 302
+      },
+      {
+        "source": "/nova.html",
+        "destination": "/products/nova",
+        "type": 302
+      },
+      {
+        "source": "/firestone.html",
+        "destination": "/products/firestone",
+        "type": 302
+      },
+      {
+        "source": "/about.html",
+        "destination": "/about",
+        "type": 302
+      },
+      {
+        "source": "/products.html",
+        "destination": "/products",
+        "type": 302
+      },
+      {
+        "source": "/subsidiaries.html",
+        "destination": "/subsidiaries",
+        "type": 302
+      },
+      {
+        "source": "/news.html",
+        "destination": "/news",
+        "type": 302
+      },
+      {
+        "source": "/partners.html",
+        "destination": "/partners",
+        "type": 302
+      },
+      {
+        "source": "/contact.html",
+        "destination": "/contact",
+        "type": 302
+      },
+      {
+        "source": "/ar",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/ar/:page",
+        "destination": "/:page",
+        "type": 302
+      },
+      {
+        "source": "/ar/:section/:item",
+        "destination": "/:section/:item",
+        "type": 302
+      }
+    ],
+    "headers": [
+      {
+        "source": "/_next/static/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/images/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      }
+    ]
+  }
+}

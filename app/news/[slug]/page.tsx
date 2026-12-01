@@ -21,21 +21,20 @@ const findNews = (slug: string) => news.find((item) => item.slug === slug) ?? no
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = findNews((await params).slug);
-  return pageMetadata(item.title, item.text[0], `/news/${item.slug}`);
+  // search engines show a short summary: the first sentence
+  return pageMetadata(item.title, `${item.text[0].split('. ')[0].replace(/\.$/, '')}.`, `/news/${item.slug}`);
 }
 
 export default async function NewsArticlePage({ params }: Props) {
   const item = findNews((await params).slug);
-  // tall pictures are shown whole, wide ones at full width
-  const tall = item.height > item.width;
 
   return (
     <>
       <CenterBanner title="News and Events" image="news/show" target="article" heading={false} />
       <article className="section" id="article">
         <div className="wrap article">
-          <figure className={`article__picture${tall ? ' is-tall' : ''}`}>
-            <Image src={`/images/${item.image}.webp`} width={item.width} height={item.height} alt={item.title} sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" />
+          <figure className="article__picture">
+            <Image src={`/images/${item.image}.webp`} width={item.width} height={item.height} alt={item.title} loading="eager" style={{ objectPosition: item.focus }} />
           </figure>
           <div className="article__body">
             <svg className="article__quote" viewBox="0 0 106 70" aria-hidden="true">
