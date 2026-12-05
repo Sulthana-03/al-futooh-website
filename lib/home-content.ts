@@ -34,8 +34,8 @@ export const company = {
 };
 
 export const services = {
-  eyebrow: 'Our Services',
-  title: ['Get Our Comprehensive', 'Service Offerings'],
+  eyebrow: 'Our Products',
+  title: ['Trusted Brands for', 'Every Vehicle Need'],
   customers: 'We have 40k+ customers worldwide',
   items: [
     {

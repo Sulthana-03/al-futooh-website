@@ -46,7 +46,7 @@ export default function ServiceSection() {
                       </span>
                     ))}
                   </div>
-                  <ThemeButton href={href}>Read More</ThemeButton>
+                  <ThemeButton href={href}>View Products</ThemeButton>
                 </div>
                 <div className="thumb">
                   {picture}

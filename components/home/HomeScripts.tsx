@@ -63,7 +63,7 @@ export default function HomeScripts() {
     );
 
     /* ---------- same headline height on every slide, so the button never moves; the same for the
-       "Our Services" descriptions, so pills and "Read More" sit at the same place on every card ---------- */
+       "Our Products" descriptions, so pills and "View Products" sit at the same place on every card ---------- */
     const groups = ['.hero-content :is(h1, h2)', '.service-box-items .content > p'].map((selector) => [...document.querySelectorAll<HTMLElement>(selector)]);
     const level = () =>
       groups.forEach((group) => {

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Makes sure a tapped link always answers the first time:
@@ -17,11 +17,45 @@ export default function NavProgress() {
   useEffect(() => setBusy(false), [pathname]);
 
   // arriving on another page at a section (such as /about#mission): leaving the home page's smooth scrolling
-  // loses the position, so go there once the new page is on screen
-  useEffect(() => {
-    if (pathname === '/' || !window.location.hash) return;
-    const timer = window.setTimeout(() => document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView(), 200);
-    return () => window.clearTimeout(timer);
+  // loses the position, and the new, shorter page first sits where the old one was (at its footer).
+  // So keep the page out of sight until the home page's smooth scrolling has been switched off, then jump
+  // to the section without any scrolling animation, so nothing is seen on the way. The section comes from
+  // the clicked link, because the address bar has not changed yet at that moment.
+  const target = useRef('');
+  const clicked = useRef(false); // the visit started with a tap on a link (not the Back button)
+  const jump = (hash: string) => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+  useLayoutEffect(() => {
+    const hash = target.current || window.location.hash;
+    const byLink = clicked.current;
+    target.current = '';
+    clicked.current = false;
+    // without a section, a page opened through a link must start at its top, not at the old scroll position
+    if (pathname === '/' || (!hash && !byLink)) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let later = 0;
+    const show = () => {
+      if (hash) {
+        jump(hash);
+        // and once more a moment later, in case pictures have since moved the section
+        later = window.setTimeout(() => jump(hash), 200);
+      } else window.scrollTo({ top: 0, behavior: 'instant' });
+      root.style.visibility = '';
+    };
+    if (root.classList.contains('is-smooth')) {
+      root.style.visibility = 'hidden';
+      const started = performance.now();
+      const wait = () => {
+        if (root.classList.contains('is-smooth') && performance.now() - started < 800) frame = requestAnimationFrame(wait);
+        else show();
+      };
+      frame = requestAnimationFrame(wait);
+    } else show();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(later);
+      root.style.visibility = '';
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -48,6 +82,9 @@ export default function NavProgress() {
         return;
       }
 
+      // a news article opens at the article itself, not at the banner above it
+      target.current = url.hash || (url.pathname.startsWith('/news/') ? '#article' : '');
+      clicked.current = true;
       setBusy(true);
       clearTimeout(timer);
       timer = window.setTimeout(() => setBusy(false), 20000);

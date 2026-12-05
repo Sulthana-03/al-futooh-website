@@ -68,10 +68,15 @@ html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-sta
 /* back to top: slides in quickly (0.15s instead of 0.4s) */
 .ref .back-to-top { transition-duration: .15s; }
 
-/* "Our Services" pills: one under the other on every card, tick beside its words, each on one line */
+/* "Our Products" pills: one under the other on every card, tick beside its words, each on one line */
 .ref .service-box-items .content .list-items { flex-direction: column; align-items: flex-start; }
 .ref .service-box-items .content .list-items span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
 .ref .service-box-items .content .list-items span img { flex: none; margin-right: 0; }
 @media (max-width: 420px) {
   .ref .service-box-items .content .list-items span { gap: 8px; padding: 9px 14px; font-size: 14px; }
+}
+
+/* Subsidiaries slider on a phone: the card keeps the same side space as the product cards above it, instead of touching both screen edges */
+@media (max-width: 575px) {
+  .ref .service-slider-5 { margin-left: 12px; margin-right: 12px; }
 }
