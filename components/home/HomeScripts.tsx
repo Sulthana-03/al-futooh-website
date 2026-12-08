@@ -28,9 +28,9 @@ export default function HomeScripts() {
       new Swiper(one('.service-slider-5'), {
         modules,
         spaceBetween: 30,
-        speed: 1500,
+        speed: 800,
         loop: true,
-        autoplay: { delay: 1500, disableOnInteraction: false },
+        autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
         slidesPerView: 1,
         breakpoints: { 575: { slidesPerView: 1.5 }, 767: { slidesPerView: 1.6 }, 991: { slidesPerView: 2 }, 1199: { slidesPerView: 3 } },
       }),
@@ -80,7 +80,7 @@ export default function HomeScripts() {
     let smoother: ScrollSmoother | undefined;
     {
       document.documentElement.classList.add('is-smooth');
-      smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 2, effects: true, smoothTouch: 0.1, normalizeScroll: false, ignoreMobileResize: true });
+      smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: 0.1, normalizeScroll: false, ignoreMobileResize: true });
       // arriving with a section in the address, such as /#news
       const section = window.location.hash && document.getElementById(window.location.hash.slice(1));
       if (section) smoother.scrollTo(section, false, 'top 110px');
@@ -95,7 +95,7 @@ export default function HomeScripts() {
       document.querySelectorAll('.split-title').forEach((title) => {
         const parts = SplitText.create(title, { type: 'words,chars' }).chars;
         parts.forEach((p) => p.classList.add('char'));
-        gsap.to(parts, { scrollTrigger: { trigger: title, start: 'top 90%', toggleActions: 'play none none none' }, duration: 0.8, clipPath: 'inset(0% 0% -15% 0%)', x: 0, opacity: 1, ease: 'power4.out', stagger: 0.03 });
+        gsap.to(parts, { scrollTrigger: { trigger: title, start: 'top 96%', toggleActions: 'play none none none' }, duration: 0.4, clipPath: 'inset(0% 0% -15% 0%)', x: 0, opacity: 1, ease: 'power4.out', stagger: 0.012 });
       });
 
       const media = gsap.matchMedia();
@@ -103,7 +103,8 @@ export default function HomeScripts() {
         document.querySelectorAll('.tz-sub-tilte').forEach((el) => {
           const parts = SplitText.create(el, { type: 'lines,words,chars', linesClass: 'split-line' }).chars;
           gsap.set(parts, { opacity: 0, x: 7 });
-          gsap.to(parts, { scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 60%', scrub: 1 }, x: 0, opacity: 1, duration: 0.7, stagger: 0.2 });
+          // plays by itself as soon as the label appears, instead of following the scroll position
+          gsap.to(parts, { scrollTrigger: { trigger: el, start: 'top 96%', toggleActions: 'play none none none' }, x: 0, opacity: 1, duration: 0.25, stagger: 0.012 });
         });
       });
       media.add('(min-width: 1199px)', () => {
@@ -121,10 +122,63 @@ export default function HomeScripts() {
     });
     cleanups.push(() => context.revert());
 
+    /* ---------- space above the figures ----------
+       On a wide screen the last (green) product card stays pinned while scrolling and comes to rest a little lower
+       than its place. How much lower depends on the height of the window, so on a short window it could touch or
+       cover the figures below. Leave 30px of clear space under it, whatever the window height. */
+    const spaceFigures = () => {
+      const figures = document.querySelector<HTMLElement>('.counter-section');
+      const last = document.querySelector<HTMLElement>('.des-portfolio-panel:last-child');
+      const service = document.querySelector<HTMLElement>('.service-section');
+      if (!figures || !last || !service) return;
+      figures.style.removeProperty('padding-top');
+      const pinned = window.matchMedia('(min-width: 1199px)').matches;
+      const lower = pinned ? Math.max(0, last.offsetHeight - 0.66 * window.innerHeight) : 0;
+      const room = parseFloat(getComputedStyle(service).paddingBottom) || 0;
+      figures.style.setProperty('padding-top', `${Math.max(0, 30 + lower - room)}px`, 'important');
+    };
+    spaceFigures();
+    ScrollTrigger.addEventListener('refreshInit', spaceFigures);
+    cleanups.push(() => {
+      ScrollTrigger.removeEventListener('refreshInit', spaceFigures);
+      document.querySelector<HTMLElement>('.counter-section')?.style.removeProperty('padding-top');
+    });
+
     // positions depend on picture and font sizes, so measure again once those have arrived
     let alive = true;
     const pictures = [...document.querySelectorAll<HTMLImageElement>('.ref-page img')];
-    Promise.all([document.fonts.ready, ...pictures.map((img) => img.decode().catch(() => {}))]).then(() => alive && ScrollTrigger.refresh());
+    const ready = Promise.all([document.fonts.ready, ...pictures.map((img) => img.decode().catch(() => {}))]).then(() => alive && ScrollTrigger.refresh());
+
+    /* ---------- refreshing the page keeps the place ----------
+       The browser puts the page back before these effects have set it up, so it could land somewhere else.
+       So the place is noted when leaving, and set again after a refresh once everything is measured. */
+    const remember = () => sessionStorage.setItem('home-scroll', String(Math.round(window.scrollY)));
+    window.addEventListener('pagehide', remember);
+    cleanups.push(() => window.removeEventListener('pagehide', remember));
+    const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const place = Number(sessionStorage.getItem('home-scroll'));
+    sessionStorage.removeItem('home-scroll');
+    if (visit?.type === 'reload' && place > 0 && !window.location.hash) {
+      let touched = false; // never pull the page away from a visitor who has started scrolling
+      const stop = () => (touched = true);
+      const inputs = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+      inputs.forEach((type) => window.addEventListener(type, stop, { passive: true, once: true }));
+      const loaded = new Promise((done) => (document.readyState === 'complete' ? done(null) : window.addEventListener('load', done, { once: true })));
+      let later = 0;
+      const restore = () => {
+        if (!alive || touched) return;
+        window.scrollTo({ top: place, behavior: 'instant' });
+        smoother?.scrollTop(place);
+      };
+      Promise.all([ready, loaded]).then(() => {
+        restore();
+        later = window.setTimeout(restore, 400);
+      });
+      cleanups.push(() => {
+        window.clearTimeout(later);
+        inputs.forEach((type) => window.removeEventListener(type, stop));
+      });
+    }
     // pictures further down load later and move what is below them
     let again = 0;
     const onPicture = () => {
@@ -148,14 +202,14 @@ export default function HomeScripts() {
         const end = Number((target as HTMLElement).dataset.end);
         const start = performance.now();
         const tick = (now: number) => {
-          const p = Math.min((now - start) / 4000, 1);
+          const p = Math.min((now - start) / 1500, 1);
           target.textContent = String(Math.round(end * p));
           if (p < 1) frames.push(requestAnimationFrame(tick));
         };
         frames.push(requestAnimationFrame(tick));
       });
     });
-    document.querySelectorAll<HTMLElement>('.count').forEach((el) => {
+    document.querySelectorAll<HTMLElement>('.count:not([data-fixed])').forEach((el) => {
       el.dataset.end ||= el.textContent ?? '0';
       counting.observe(el);
     });

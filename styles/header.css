@@ -41,14 +41,14 @@
 @media (max-width: 660px) {
   .header__row { gap: 8px; padding-inline: 12px; }
   .header__logo img { width: 150px; }
-  .header__castrol { margin-inline-start: auto; min-height: 38px; gap: 6px; padding: 4px 10px; font-size: .72rem; text-transform: uppercase; white-space: nowrap; }
+  .header__castrol { margin-inline-start: auto; min-height: 38px; gap: 6px; padding: 4px 10px; font-size: .75rem; text-transform: uppercase; white-space: nowrap; }
   .header__castrol img { width: 20px; height: 20px; }
 }
 
 @media (max-width: 419px) {
   .header__row { gap: 6px; padding-inline: 8px; }
   .header__logo img { width: 134px; }
-  .header__castrol { padding-inline: 8px; font-size: .64rem; }
+  .header__castrol { padding-inline: 8px; font-size: .75rem; }
 }
 
 @media (max-width: 374px) {

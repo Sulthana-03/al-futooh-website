@@ -5,7 +5,7 @@
 
 /* Sections rise gently into view (classes are added by main.js) */
 .reveal { opacity: 0; transform: translateY(18px); }
-.reveal.is-in { opacity: 1; transform: none; transition: opacity .6s ease var(--delay, 0s), transform .6s ease var(--delay, 0s); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity .35s ease var(--delay, 0s), transform .35s ease var(--delay, 0s); }
 
 /* Inner page banner title */
 .banner__content { animation: rise .6s ease both; }

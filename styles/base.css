@@ -1,5 +1,8 @@
 /* Design tokens: change colours, spacing and radius here. */
 :root {
+  /* one typeface for the whole site: the home page styles that name DM Sans or Mona Sans use it as well */
+  --font-dm: var(--font-jakarta);
+  --font-mona: var(--font-jakarta);
   --green: #0d7a3e;
   --green-bright: #18a957;
   --green-dark: #07391f;

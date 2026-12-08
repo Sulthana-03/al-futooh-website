@@ -13,3 +13,8 @@
 @media (min-width: 1024px) {
   .purpose__pair p { text-align: justify; }
 }
+
+/* phones: the company introduction reads better when every line starts at the same place than when centred */
+@media (max-width: 767px) {
+  .ref .about-right-content-style-1 .about-text { text-align: left; }
+}

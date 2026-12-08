@@ -33,7 +33,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .card__body p { font-size: .9rem; color: var(--muted); }
 .more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-size: .86rem; font-weight: 700; color: var(--green); }
 .more .ic { width: 16px; height: 16px; }
-.tag { padding: 3px 10px; border-radius: 99px; background: var(--green-soft); font-size: .74rem; font-weight: 700; color: var(--green); }
+.tag { padding: 3px 10px; border-radius: 99px; background: var(--green-soft); font-size: .8rem; font-weight: 700; color: var(--green); }
 
 .badge { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--green-soft); color: var(--green); }
 

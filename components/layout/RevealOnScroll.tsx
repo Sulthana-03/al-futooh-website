@@ -19,10 +19,10 @@ export default function RevealOnScroll() {
             observer.unobserve(target);
             target.classList.add('is-in');
             // remove the helper classes afterwards so hover effects behave normally
-            timers.push(window.setTimeout(() => target.classList.remove('reveal', 'is-in'), 1100));
+            timers.push(window.setTimeout(() => target.classList.remove('reveal', 'is-in'), 700));
           });
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px' },
     );
 
     const elements = [...document.querySelectorAll<HTMLElement>(TARGETS)]
@@ -31,7 +31,7 @@ export default function RevealOnScroll() {
 
     elements.forEach((el) => {
       const position = [...(el.parentElement?.children ?? [])].indexOf(el);
-      el.style.setProperty('--delay', `${Math.min(position % 4, 3) * 0.08}s`);
+      el.style.setProperty('--delay', `${Math.min(position % 4, 3) * 0.05}s`);
       el.classList.add('reveal');
       observer.observe(el);
     });

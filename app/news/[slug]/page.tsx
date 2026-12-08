@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import CenterBanner from '@/components/ui/CenterBanner';
+import PageBanner from '@/components/ui/PageBanner';
 import EnquiryCta from '@/components/ui/EnquiryCta';
 import Icon from '@/components/ui/Icon';
 import { news } from '@/lib/content';
@@ -30,7 +30,7 @@ export default async function NewsArticlePage({ params }: Props) {
 
   return (
     <>
-      <CenterBanner title="News and Events" image="news/show" target="article" heading={false} />
+      <PageBanner title="News and Events" image="news/show" heading={false} />
       <article className="section" id="article">
         <div className="wrap article">
           <figure className="article__picture">

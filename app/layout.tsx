@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { DM_Sans, Mona_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import BackToTop from '@/components/layout/BackToTop';
@@ -9,11 +9,13 @@ import Header from '@/components/layout/Header';
 import MouseCursor from '@/components/layout/MouseCursor';
 import NavProgress from '@/components/layout/NavProgress';
 import Preloader from '@/components/layout/Preloader';
+import PreloadSite from '@/components/layout/PreloadSite';
 import PromoStrip from '@/components/layout/PromoStrip';
 import RevealOnScroll from '@/components/layout/RevealOnScroll';
 import RevealWow from '@/components/layout/RevealWow';
 import { site } from '@/lib/content';
 import { organization } from '@/lib/pages';
+import { everyPage, everyPicture } from '@/lib/preload';
 
 import '@/styles/base.css';
 import '@/styles/header.css';
@@ -27,9 +29,6 @@ import '@/styles/touch.css';
 import '@/styles/text.css';
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-jakarta' });
-// typefaces of the approved home page and footer
-const dm = DM_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-dm', axes: ['opsz'] });
-const mona = Mona_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-mona' });
 
 export const viewport: Viewport = { themeColor: '#0d7a3e' };
 
@@ -37,7 +36,7 @@ export const metadata: Metadata = { metadataBase: new URL(site.url), application
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${dm.variable} ${mona.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
       <body>
         <RecordEarlyTaps />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
@@ -47,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <MouseCursor />
         </div>
         <NavProgress />
+        <PreloadSite pages={everyPage()} pictures={everyPicture()} />
         <a className="skip" href="#main">
           Skip to content
         </a>

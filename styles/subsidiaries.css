@@ -18,6 +18,7 @@
 .sub__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 18px 24px; }
 .sub__body h3 { font-size: 1.3rem; font-weight: 800; }
 .sub__body p { color: var(--muted); font-size: .88rem; line-height: 1.8; text-align: justify; text-wrap: pretty; }
+@media (max-width: 767px) { .sub__body p { text-align: left; } }
 .sub__button { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-top: auto; padding: 6px 6px 6px 22px; border: 1px solid var(--green); border-radius: 99px; color: var(--green); font-size: .9rem; font-weight: 800; transition: background-color .25s, color .25s; }
 .sub__button span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; transition: background-color .25s, color .25s; }
 .sub__button .ic { width: 16px; height: 16px; }

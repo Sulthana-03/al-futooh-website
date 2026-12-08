@@ -13,7 +13,7 @@ export default function CounterSection() {
               <div className="col-xl-3 col-lg-4 col-md-6" key={c.label}>
                 <div className="counter-items-style-1 wow fadeInUp" {...wow(delay)}>
                   <h2>
-                    <span className="count">{c.value}</span>
+                    <span className="count" data-fixed={c.fixed || undefined}>{c.value}</span>
                     {c.suffix}
                   </h2>
                   <p className="text">{c.label}</p>

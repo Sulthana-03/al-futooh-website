@@ -29,12 +29,12 @@ export default function NewsSection() {
                 <div className="news-hover-box-items">
                   <div className="post-date d-flex align-items-center justify-content-center">
                     <div className="date-items">
-                      <h3 className="date">{stories.hoverDate.day}</h3>
-                      <p>{stories.hoverDate.month}</p>
+                      <h3 className="date">{stories.date.day}</h3>
+                      <p>{stories.date.month}</p>
                     </div>
                   </div>
                   <h3>
-                    <Link href={`/news/${story.slug}`}>{story.hoverTitle}</Link>
+                    <Link href={`/news/${story.slug}`}>{story.title}</Link>
                   </h3>
                   <div className="line" />
                   <p className="news-text">{stories.excerpt}</p>

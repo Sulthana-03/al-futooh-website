@@ -38,7 +38,7 @@ export default async function TypePage({ params }: Props) {
     <>
       <PageBanner
         title={variant.name}
-        image={brand.banner}
+        image={item.banner ?? brand.banner}
         parents={[
           { label: 'Products', href: '/products' },
           { label: brand.name, href: `/products/${brand.slug}` },

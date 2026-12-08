@@ -26,6 +26,8 @@ export type Product = {
   short: string;
   /** shown on the product's own page, for products without types */
   kind?: string;
+  /** banner picture of this product's pages, when the brand's own does not suit it */
+  banner?: string;
   features?: string[];
   types?: ProductType[];
 };
@@ -48,7 +50,7 @@ const mineral = 'Mineral';
 export const catalogue: Record<string, Product[]> = {
   castrol: [
     {
-      slug: 'edge', name: 'Castrol EDGE', short: 'Performance engine oils for demanding and high-performance engines.',
+      slug: 'edge', name: 'Castrol EDGE', banner: 'hero/parts', short: 'Performance engine oils for demanding and high-performance engines.',
       types: [
         grade('0W-40 A3/B4', full, 'ACEA A3/B3, A3/B4', 'API SN', 'Ford WSS-M2C937-A', 'MB 229.3/229.5', 'Porsche A40', 'VW 502 00/505 00'),
         grade('5W-40 A3/B4', full, 'ACEA A3/B3, A3/B4', 'API SN', 'BMW Longlife-01', 'MB 226.5/229.3/229.5', 'Porsche A40', 'Renault RN0700/RN0710', 'VW 502 00/505 00'),
@@ -61,7 +63,7 @@ export const catalogue: Record<string, Product[]> = {
       ],
     },
     {
-      slug: 'magnatec', name: 'Castrol MAGNATEC', short: 'Engine oils that help reduce wear in stop-start city driving.',
+      slug: 'magnatec', name: 'Castrol MAGNATEC', banner: 'hero/parts', short: 'Engine oils that help reduce wear in stop-start city driving.',
       types: [
         grade('0W-20', full, 'API SP', 'ILSAC GF-6'),
         grade('5W-20', synthetic, 'API SN', 'ILSAC GF-5'),

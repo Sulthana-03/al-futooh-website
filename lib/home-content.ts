@@ -62,7 +62,7 @@ export const services = {
 };
 
 export const counters = [
-  { value: 2001, suffix: '', label: 'Year Established' },
+  { value: 2001, suffix: '', label: 'Year Established', fixed: true },
   { value: 4, suffix: '+', label: 'Trusted Brands' },
   { value: 4, suffix: '+', label: 'Subsidiaries' },
   { value: 100, suffix: '+', label: 'Global Clients' },
@@ -76,10 +76,10 @@ export const divisions = {
   text: 'Through our diverse business divisions, we deliver quality products and services across automotive, food, construction and related sectors, creating value through trusted partnerships and customer commitment.',
   button: 'Explore Subsidiaries',
   items: [
-    { name: 'Health Quest', slug: 'health-quest', text: 'Healthy food and diet-focused food services.' },
     { name: 'Auto Quest', slug: 'auto-quest', text: 'Automotive care, oil changes, vehicle check-ups and servicing.' },
-    { name: 'Technobat', slug: 'technobat', text: 'Construction and technical solutions.' },
+    { name: 'Health Quest', slug: 'health-quest', text: 'Healthy food and diet-focused food services.' },
     { name: 'Khida', slug: 'khida', text: 'Exclusive fuel-up service by an associate of ALFIG.' },
+    { name: 'Technobat', slug: 'technobat', text: 'Construction and technical solutions.' },
   ],
 };
 
@@ -88,12 +88,11 @@ export const stories = {
   title: 'Featured news and insights',
   excerpt: 'Through a combination of data-driven insights and innovative approaches, we work closely with you to develop solutions that fit your needs.',
   items: [
-    { image: 'news-1', slug: 'automotive-portfolio', title: 'ALFIG Strengthens Its Automotive Product Portfolio', hoverTitle: 'Auto Quest Expands Its Automotive Service Experience' },
-    { image: 'news-2', slug: 'brand-partnerships', title: 'ALFIG Highlights Its Trusted Global Brand Partnerships', hoverTitle: 'ALFIG Highlights Its Trusted Global Brand Partnerships' },
-    { image: 'news-3', slug: 'quality-and-innovation', title: 'Driving Excellence Through Quality and Innovation', hoverTitle: 'Driving Excellence Through Quality and Innovation' },
+    { image: 'news-1', slug: 'automotive-portfolio', title: 'ALFIG Strengthens Its Automotive Product Portfolio' },
+    { image: 'news-2', slug: 'brand-partnerships', title: 'ALFIG Highlights Its Trusted Global Brand Partnerships' },
+    { image: 'news-3', slug: 'quality-and-innovation', title: 'Driving Excellence Through Quality and Innovation' },
   ],
   date: { day: '23', month: 'JAN' },
-  hoverDate: { day: '09', month: 'JAN' },
 };
 
 export const partnerBanner = {

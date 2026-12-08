@@ -2,10 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
 
-type Props = { title: string; image: string; parents?: { label: string; href: string }[] };
+/** heading: false when the page has its own main heading further down. */
+type Props = { title: string; image: string; parents?: { label: string; href: string }[]; heading?: boolean };
 
 /** Title banner with breadcrumbs, used at the top of every inner page. */
-export default function PageBanner({ title, image, parents = [] }: Props) {
+export default function PageBanner({ title, image, parents = [], heading = true }: Props) {
+  const Title = heading ? 'h1' : 'p';
   return (
     <section className="banner">
       <Image src={`/images/${image}.webp`} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" />
@@ -18,7 +20,7 @@ export default function PageBanner({ title, image, parents = [] }: Props) {
           ))}
           {title}
         </p>
-        <h1>{title}</h1>
+        <Title className="banner__title">{title}</Title>
       </div>
     </section>
   );

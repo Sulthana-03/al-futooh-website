@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <PageBanner
         title={item.name}
-        image={brand.banner}
+        image={item.banner ?? brand.banner}
         parents={[
           { label: 'Products', href: '/products' },
           { label: brand.name, href: `/products/${brand.slug}` },

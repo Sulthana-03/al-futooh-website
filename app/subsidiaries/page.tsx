@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
-import CenterBanner from '@/components/ui/CenterBanner';
+import PageBanner from '@/components/ui/PageBanner';
 import EnquiryCta from '@/components/ui/EnquiryCta';
 import Icon from '@/components/ui/Icon';
 import SmartLink from '@/components/ui/SmartLink';
@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata('Subsidiaries', 'Meet our compani
 export default function SubsidiariesPage() {
   return (
     <>
-      <CenterBanner title="Subsidiaries" image="about/kuwait" target="companies" />
+      <PageBanner title="Subsidiaries" image="about/kuwait" />
 
       <section className="subs" id="companies">
         <div className="wrap">

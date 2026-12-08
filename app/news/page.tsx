@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import CenterBanner from '@/components/ui/CenterBanner';
+import PageBanner from '@/components/ui/PageBanner';
 import EnquiryCta from '@/components/ui/EnquiryCta';
 import { news } from '@/lib/content';
 import { pageMetadata } from '@/lib/pages';
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata('News', 'News, announcements and 
 export default function NewsPage() {
   return (
     <>
-      <CenterBanner title="News and Events" image="news/show" target="all-news" />
+      <PageBanner title="News and Events" image="news/show" />
       <section className="section" id="all-news">
         <ul className="wrap news-grid">
           {news.map((item, i) => (
@@ -23,7 +23,7 @@ export default function NewsPage() {
                 <span className="news-card__picture">
                   <Image src={`/images/${item.image}.webp`} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 400px" loading={i < 3 ? 'eager' : 'lazy'} />
                 </span>
-                <span className="news-card__year">{item.date.slice(-4)}</span>
+                <span className="news-card__year">{item.date}</span>
                 <h2>{item.title}</h2>
               </Link>
             </li>

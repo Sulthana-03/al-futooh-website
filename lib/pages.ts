@@ -11,7 +11,9 @@ const shareImage = '/images/home/hero-1.webp';
  */
 export const pageMetadata = (title: string, description: string, path: string): Metadata => {
   // the home page passes no title
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Castrol Distributor in Kuwait`;
+  // search engines show about 60 characters, so a long article title is shown without the company name after it
+  const withName = `${title} | ${site.name}`;
+  const fullTitle = title ? (withName.length > 65 ? title : withName) : `${site.name} | Castrol Distributor in Kuwait`;
   return {
     title: fullTitle,
     description,

@@ -16,7 +16,8 @@ export default function RevealWow() {
         const el = target as HTMLElement;
         el.style.visibility = '';
         el.style.animationName = '';
-        el.style.animationDelay = el.dataset.wowDelay ?? '';
+        // half the design's waiting time, so the content is there when the visitor is
+        el.style.animationDelay = el.dataset.wowDelay ? `${parseFloat(el.dataset.wowDelay) / 2}s` : '';
         el.classList.add('animated');
       });
     });

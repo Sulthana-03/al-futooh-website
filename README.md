@@ -13,9 +13,12 @@ Next.js (App Router), React and TypeScript. English only.
 ## Hosting (Firebase, free Spark plan)
 The site is a static export: no server is needed. `firebase.json` holds the redirects and caching rules.
 
-    firebase login
-    npm run build
-    firebase deploy --only hosting --project <your-project-id>
+Deploying is automatic. Every push to the `main` branch on GitHub runs `.github/workflows/firebase-hosting-merge.yml`,
+which builds the site and publishes it to Firebase Hosting (project `al-futooh-website`). Pull requests get a temporary
+preview link. The key GitHub uses is stored as the repository secret `FIREBASE_SERVICE_ACCOUNT_AL_FUTOOH_WEBSITE`.
+Check each deploy on the repository's Actions tab.
+
+To deploy by hand instead: `firebase login`, `npm run build`, then `firebase deploy --only hosting`.
 
 Pictures are not resized by a server, so save new ones at about the size they are shown (WebP).
 
