@@ -8,6 +8,8 @@ type Props = {
   title: string;
   paragraphs: string[];
   points?: string[];
+  /** small heading above the list, such as "Key features:" */
+  pointsTitle?: string;
   variant?: 'cover' | 'contain';
   children?: ReactNode;
   /** true for the first picture on a page, so it loads straight away */
@@ -15,7 +17,7 @@ type Props = {
 };
 
 /** Image beside text; every second row is mirrored by CSS. Text arrives already translated. */
-export default function SplitRow({ id, image, title, paragraphs, points = [], variant = 'cover', eager = false, children }: Props) {
+export default function SplitRow({ id, image, title, paragraphs, points = [], pointsTitle, variant = 'cover', eager = false, children }: Props) {
   return (
     <article className="split row" id={id}>
       <figure className={`split__media${variant === 'contain' ? ' split__media--contain' : ''}`}>
@@ -34,6 +36,7 @@ export default function SplitRow({ id, image, title, paragraphs, points = [], va
         {paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        {pointsTitle && points.length > 0 && <h3 className="split__label">{pointsTitle}</h3>}
         {points.length > 0 && (
           <ul className="ticks">
             {points.map((p) => (

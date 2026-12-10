@@ -52,7 +52,8 @@ export default async function TypePage({ params }: Props) {
             eager
             image={{ src: productImage(brand.slug, item.slug, variant.slug), width: 800, height: 679, alt: name }}
             title={name}
-            paragraphs={[item.short, ...(variant.kind ? [`Type: ${variant.kind}`] : []), ...(variant.specs ? ['Specifications and industry standards:'] : [])]}
+            paragraphs={[item.short, ...(variant.kind ? [`Type: ${variant.kind}`] : [])]}
+            pointsTitle="Specifications and industry standards:"
             points={variant.specs}
           >
             <Link className="btn btn--solid" href="/contact#enquiry">

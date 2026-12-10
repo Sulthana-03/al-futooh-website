@@ -6,7 +6,7 @@ import CounterSection from '@/components/home/CounterSection';
 import HeroSection from '@/components/home/HeroSection';
 import HomeScripts from '@/components/home/HomeScripts';
 import NewsSection from '@/components/home/NewsSection';
-import ServiceSection from '@/components/home/ServiceSection';
+import ProductSection from '@/components/home/ProductSection';
 import SubsidiarySection from '@/components/home/SubsidiarySection';
 import VideoSection from '@/components/home/VideoSection';
 import { pageMetadata } from '@/lib/pages';
@@ -19,7 +19,7 @@ export default function HomePage() {
     <div className="ref ref-page body-bg-1">
       <HeroSection />
       <AboutSection />
-      <ServiceSection />
+      <ProductSection />
       <CounterSection />
       <VideoSection />
       <SubsidiarySection />

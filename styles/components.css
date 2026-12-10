@@ -89,3 +89,20 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .logos li:last-child:nth-child(3n + 1) { grid-column: auto; }
   .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
 }
+
+.split .split__label { margin-top: 14px; color: var(--muted); font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: normal; text-wrap: wrap; }
+
+/* thank-you box shown after a form is sent */
+.popup { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: rgb(6 30 18 / .55); animation: popup-fade .2s ease; }
+.popup__box { display: grid; justify-items: center; gap: 10px; width: min(100%, 420px); padding: 34px 28px 28px; border-radius: var(--radius); background: #fff; text-align: center; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .5); animation: popup-rise .25s ease; }
+.popup__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--green-soft); color: var(--green); }
+.popup__icon .ic { width: 30px; height: 30px; }
+.popup__box h3 { font-size: 1.4rem; }
+.popup__box p { color: var(--muted); line-height: 1.6; }
+.popup__box .btn { margin-top: 10px; min-width: 120px; justify-content: center; }
+@keyframes popup-fade { from { opacity: 0; } }
+@keyframes popup-rise { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+/* red message under a form box that is not right */
+.field__error { color: #b3261e; font-size: .82rem; font-weight: 500; }
+.form [aria-invalid="true"] { border-color: #c2331f; }

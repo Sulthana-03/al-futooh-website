@@ -2,21 +2,21 @@ import { SubTitle, wow } from './parts';
 import { company } from '@/lib/home-content';
 
 export default function AboutSection() {
-  const technician = <img src="/images/home/technician.webp" fetchPriority="low" alt="ALFIG technician in a vehicle workshop" />;
+  const technician = <img src="/images/home/technician.webp" width={392} height={505} fetchPriority="low" alt="ALFIG technician in a vehicle workshop" />;
   return (
     <section className="about-section section-padding fix" id="about">
       <div className="about-shape-1">
-        <img src="/images/home/about-lines.webp" fetchPriority="low" alt="" />
+        <img src="/images/home/about-lines.webp" width={1260} height={1376} fetchPriority="low" alt="" />
       </div>
       <div className="container">
         <div className="row g-4 align-items-center">
           <div className="col-xl-4 col-lg-4 col-md-4 wow fadeInUp" {...wow('.3s')}>
             <div className="about-left-thumb-style-1">
               <div className="client-img">
-                <img src="/images/home/castrol-badge.webp" alt="Castrol" />
+                <img src="/images/home/castrol-badge.webp" width={202} height={202} alt="Castrol" />
               </div>
               <div className="client-text">
-                <img src="/images/home/client-shape.webp" alt="" />
+                <img src="/images/home/client-shape.webp" width={206} height={103} alt="" />
                 <p>{company.tagline}</p>
               </div>
             </div>
@@ -35,13 +35,13 @@ export default function AboutSection() {
         </div>
         <div className="about-feature">
           <div className="shape-2 float-bob-y">
-            <img src="/images/home/about-spark.webp" alt="" />
+            <img src="/images/home/about-spark.webp" width={38} height={50} alt="" />
           </div>
           <div className="row g-4">
             <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" {...wow('.3s')}>
               <div className="about-feature-box-style-1">
                 <div className="icon">
-                  <img src="/images/home/icon-growth.svg" alt="" />
+                  <img src="/images/home/icon-growth.svg" width={80} height={80} alt="" />
                 </div>
                 <div className="single-circle-bar">
                   <div className="content">
@@ -51,7 +51,7 @@ export default function AboutSection() {
                   </div>
                 </div>
                 <div className="counter-items wow fadeInUp" {...wow('.4s')}>
-                  <h4>{company.brandsTitle}</h4>
+                  <p className="brands-title">{company.brandsTitle}</p>
                   <p className="text">
                     <b>{company.brandsText}</b>
                   </p>
@@ -67,7 +67,7 @@ export default function AboutSection() {
             </div>
             <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" {...wow('.7s')}>
               <div className="about-feature-box-style-3">
-                <h3>{company.promise}</h3>
+                <p className="promise">{company.promise}</p>
               </div>
             </div>
           </div>

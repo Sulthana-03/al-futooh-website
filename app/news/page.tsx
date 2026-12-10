@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata('News', 'News, announcements and 
 export default function NewsPage() {
   return (
     <>
-      <PageBanner title="News and Events" image="news/show" />
+      <PageBanner title="News" image="news/show" parents={[{ label: 'Media', href: '/news' }]} />
       <section className="section" id="all-news">
         <ul className="wrap news-grid">
           {news.map((item, i) => (

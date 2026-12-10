@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import Drawer from './Drawer';
 import Icon from '@/components/ui/Icon';
-import { nav, site } from '@/lib/content';
+import { nav, site, type NavItem } from '@/lib/content';
 
 export default function Header() {
   const path = usePathname();
@@ -41,7 +41,7 @@ export default function Header() {
     close();
   };
 
-  const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+  const isActive = (item: NavItem) => (item.href === '/' ? path === '/' : [item.href, ...(item.children ?? []).map((child) => child.href)].some((href) => path.startsWith(href)));
 
   return (
     <>
@@ -54,10 +54,28 @@ export default function Header() {
         <nav className="nav" id="nav" aria-label="Main">
           <ul>
             {nav.map((item) => (
-              <li key={item.id} className="nav__item">
-                <Link className={`nav__link${isActive(item.href) ? ' is-active' : ''}`} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={choose}>
-                  {item.label}
-                </Link>
+              <li key={item.id} className={`nav__item${item.children ? ' has-sub' : ''}`}>
+                {item.children ? (
+                  <button type="button" className={`nav__link${isActive(item) ? ' is-active' : ''}`} aria-haspopup="true" onClick={(e) => e.currentTarget.focus()}>
+                    {item.label}
+                    <Icon name="down" />
+                  </button>
+                ) : (
+                  <Link className={`nav__link${isActive(item) ? ' is-active' : ''}`} href={item.href} aria-current={path === item.href ? 'page' : undefined} onClick={choose}>
+                    {item.label}
+                  </Link>
+                )}
+                {item.children && (
+                  <ul className="nav__sub">
+                    {item.children.map((child) => (
+                      <li key={child.href + child.label}>
+                        <Link className={path === child.href ? 'is-active' : undefined} href={child.href} aria-current={path === child.href ? 'page' : undefined} onClick={choose}>
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

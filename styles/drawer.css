@@ -10,7 +10,7 @@
 .drawer { position: fixed; z-index: 130; top: 15px; right: 0; bottom: 15px; display: flex; flex-direction: column; width: min(470px, 100% - 30px); padding: 40px; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; background: #022423; color: #c1d2ce; font: 500 16px/1.75 var(--font-dm), var(--font-jakarta), system-ui, sans-serif; transform: translateX(calc(100% + 80px)); transition: transform .45s ease-in-out; scrollbar-width: none; }
 .drawer.is-open { transform: translateX(-15px); }
 .drawer > * { flex: none; }
-.drawer h2 { color: #fff; font: 700 1.5rem/1.3 var(--font-mona), var(--font-jakarta), system-ui, sans-serif; letter-spacing: 0; }
+.drawer .drawer__title { color: #fff; font: 700 1.5rem/1.3 var(--font-mona), var(--font-jakarta), system-ui, sans-serif; letter-spacing: 0; text-wrap: balance; width: 100%; max-width: none; }
 
 .drawer__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
 .drawer__top img { width: 250px; max-width: 100%; height: auto; }
@@ -42,7 +42,14 @@
 
 @media (max-width: 575px) {
   .drawer { width: min(390px, 100% - 30px); padding: 20px; }
-  .drawer h2 { font-size: 1.25rem; }
+  .drawer .drawer__title { font-size: 1.25rem; }
   .drawer__top img { width: 200px; }
   .drawer__contact a, .drawer__contact p { font-size: 15px; }
 }
+
+/* pages under "About Us" */
+.drawer__row--group { display: block; }
+.drawer__row--group > a { display: block; }
+.drawer__sub { margin: 0 0 8px; padding: 0 0 0 16px; list-style: none; border-left: 2px solid rgb(255 255 255 / .18); }
+.drawer__sub a { display: block; padding: 7px 0; color: rgb(255 255 255 / .86); font-size: .95rem; font-weight: 500; }
+.drawer__sub a.is-active { color: #00c468; }

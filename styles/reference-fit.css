@@ -28,7 +28,7 @@ html.is-smooth #smooth-content { padding-top: var(--header); }
 }
 
 /* the approved design blurs and slides these pictures in again on hover: switched off, pictures stay still */
-.ref :is(.about-feature-box-style-2 .thumb, .service-box-items .thumb, .service-box-items-5 .thumb) img { position: relative !important; transform: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }
+.ref :is(.about-feature-box-style-2 .thumb, .product-box-items .thumb, .service-box-items-5 .thumb) img { position: relative !important; transform: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }
 
 /* the three cards under the company introduction are the same height */
 .ref .about-feature .row > [class*="col-"] { display: flex; flex-direction: column; }
@@ -69,11 +69,11 @@ html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-sta
 .ref .back-to-top { transition-duration: .15s; }
 
 /* "Our Products" pills: one under the other on every card, tick beside its words, each on one line */
-.ref .service-box-items .content .list-items { flex-direction: column; align-items: flex-start; }
-.ref .service-box-items .content .list-items span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-.ref .service-box-items .content .list-items span img { flex: none; margin-right: 0; }
+.ref .product-box-items .content .list-items { flex-direction: column; align-items: flex-start; }
+.ref .product-box-items .content .list-items span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.ref .product-box-items .content .list-items span img { flex: none; margin-right: 0; }
 @media (max-width: 420px) {
-  .ref .service-box-items .content .list-items span { gap: 8px; padding: 9px 14px; font-size: 14px; }
+  .ref .product-box-items .content .list-items span { gap: 8px; padding: 9px 14px; font-size: 14px; }
 }
 
 /* Subsidiaries slider on a phone: the card keeps the same side space as the product cards above it, instead of touching both screen edges */
@@ -83,3 +83,31 @@ html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-sta
 
 /* Sections fade up a little quicker than in the original design (1s there) */
 .ref .animated { -webkit-animation-duration: .55s; animation-duration: .55s; }
+
+/* figure cards: number and label in the middle of the card at every screen size */
+.ref .counter-items-style-1 { text-align: center; }
+
+/* these were headings only for their size; the look stays the same */
+.ref .brands-title, .ref .product-box-items .content .number,
+.ref .counter-value, .ref .post-date .date { display: block; font-family: var(--font-mona), sans-serif; line-height: 125%; }
+.ref .brands-title { color: var(--header); font-size: 24px; font-weight: 600; line-height: 167%; }
+@media (max-width: 1199px) { .ref .brands-title { font-size: 20px; } }
+.ref .counter-value { line-height: 124%; }
+.ref .news-box-main-area .news-hover-box-items .post-date .date { line-height: 1; }
+.ref .footer-widget-items .widget-head h2, .ref .footer-form-items .subscribe-text { line-height: 125%; }
+.ref .footer-info-area .info-item .content .info-title { line-height: 137%; }
+.ref .footer-info-area .info-item .content .info-title--second { line-height: 124%; }
+
+/* banner words and button arrive sooner; the background picture keeps its own timing */
+.ref .hero-1 .swiper-slide.swiper-slide-active .hero-content,
+.ref .hero-1 .swiper-slide.swiper-slide-active .hero-button { transition-duration: .8s; }
+
+
+/* the width and height written on pictures only reserve their space; the styles still decide the size */
+:where(.ref img[width], .drawer img[width]) { height: auto; }
+
+/* subsidiaries band (large screens): the text sits in the middle of the green and grey area, with the same space above and below */
+@media (min-width: 1200px) {
+  .ref .service-section-5.section-padding { padding-top: 75px; }
+  .ref .service-section-5 .section-title-area { margin-bottom: 75px; }
+}

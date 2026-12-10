@@ -18,3 +18,5 @@
   .contact__info { padding-block: 0; }
   .contact__list li { gap: 12px; padding: 12px; }
 }
+
+.contact__label { margin: 0; font-size: inherit; font-weight: bolder; line-height: inherit; letter-spacing: normal; text-wrap: wrap; }

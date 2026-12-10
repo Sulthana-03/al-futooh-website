@@ -23,14 +23,16 @@ export default function HomeScripts() {
     const modules = [Autoplay, EffectFade, Navigation];
     const cleanups: (() => void)[] = [];
 
+    // every visitor sees the same animations, whatever their device or browser asks for (such as "reduce motion")
+
     /* ---------- sliders ---------- */
     const sliders = [
       new Swiper(one('.service-slider-5'), {
         modules,
         spaceBetween: 30,
-        speed: 800,
+        speed: 1000,
         loop: true,
-        autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
+        autoplay: { delay: 1500, disableOnInteraction: false, pauseOnMouseEnter: true },
         slidesPerView: 1,
         breakpoints: { 575: { slidesPerView: 1.5 }, 767: { slidesPerView: 1.6 }, 991: { slidesPerView: 2 }, 1199: { slidesPerView: 3 } },
       }),
@@ -64,7 +66,7 @@ export default function HomeScripts() {
 
     /* ---------- same headline height on every slide, so the button never moves; the same for the
        "Our Products" descriptions, so pills and "View Products" sit at the same place on every card ---------- */
-    const groups = ['.hero-content :is(h1, h2)', '.service-box-items .content > p'].map((selector) => [...document.querySelectorAll<HTMLElement>(selector)]);
+    const groups = ['.hero-content :is(h1, h2)', '.product-box-items .content > p'].map((selector) => [...document.querySelectorAll<HTMLElement>(selector)]);
     const level = () =>
       groups.forEach((group) => {
         group.forEach((element) => (element.style.minHeight = ''));
@@ -78,13 +80,11 @@ export default function HomeScripts() {
 
     /* ---------- smooth scrolling ---------- */
     let smoother: ScrollSmoother | undefined;
-    {
-      document.documentElement.classList.add('is-smooth');
-      smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: 0.1, normalizeScroll: false, ignoreMobileResize: true });
-      // arriving with a section in the address, such as /#news
-      const section = window.location.hash && document.getElementById(window.location.hash.slice(1));
-      if (section) smoother.scrollTo(section, false, 'top 110px');
-    }
+    document.documentElement.classList.add('is-smooth');
+    smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.6, effects: true, smoothTouch: 0.1, normalizeScroll: false, ignoreMobileResize: true });
+    // arriving with a section in the address, such as /#news
+    const section = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (section) smoother.scrollTo(section, false, 'top 110px');
     cleanups.push(() => {
       smoother?.kill();
       document.documentElement.classList.remove('is-smooth');
@@ -108,8 +108,8 @@ export default function HomeScripts() {
         });
       });
       media.add('(min-width: 1199px)', () => {
-        const wrap = one('.des-portfolio-wrap');
-        const panels = gsap.utils.toArray<HTMLElement>('.des-portfolio-panel');
+        const wrap = one('.product-wrap');
+        const panels = gsap.utils.toArray<HTMLElement>('.product-panel');
         gsap.set(panels, { scale: 1 });
         panels.forEach((panel, i) => {
           gsap.to(panel, {
@@ -122,25 +122,31 @@ export default function HomeScripts() {
     });
     cleanups.push(() => context.revert());
 
-    /* ---------- space above the figures ----------
+    /* ---------- room under the last product card ----------
        On a wide screen the last (green) product card stays pinned while scrolling and comes to rest a little lower
-       than its place. How much lower depends on the height of the window, so on a short window it could touch or
-       cover the figures below. Leave 30px of clear space under it, whatever the window height. */
-    const spaceFigures = () => {
+       than its place. How much lower depends on the height of the window. The section around the cards cuts off
+       anything outside it, so on some windows the lower edge of the card was cut off. So the section is given
+       that much extra room at the bottom (its colour is the same, so only the card shows more), and the figures
+       below move up by the same amount, so the page is no longer than before. 30px of clear space always stays
+       between the card and the figures. */
+    const spaceCards = () => {
+      const last = document.querySelector<HTMLElement>('.product-panel:last-child');
+      const section = document.querySelector<HTMLElement>('.product-section');
       const figures = document.querySelector<HTMLElement>('.counter-section');
-      const last = document.querySelector<HTMLElement>('.des-portfolio-panel:last-child');
-      const service = document.querySelector<HTMLElement>('.service-section');
-      if (!figures || !last || !service) return;
+      if (!last || !section || !figures) return;
+      section.style.removeProperty('padding-bottom');
       figures.style.removeProperty('padding-top');
       const pinned = window.matchMedia('(min-width: 1199px)').matches;
       const lower = pinned ? Math.max(0, last.offsetHeight - 0.66 * window.innerHeight) : 0;
-      const room = parseFloat(getComputedStyle(service).paddingBottom) || 0;
-      figures.style.setProperty('padding-top', `${Math.max(0, 30 + lower - room)}px`, 'important');
+      const room = parseFloat(getComputedStyle(section).paddingBottom) || 0;
+      if (lower > room) section.style.setProperty('padding-bottom', `${lower}px`, 'important');
+      figures.style.setProperty('padding-top', `${lower > room ? 30 : Math.max(0, 30 + lower - room)}px`, 'important');
     };
-    spaceFigures();
-    ScrollTrigger.addEventListener('refreshInit', spaceFigures);
+    spaceCards();
+    ScrollTrigger.addEventListener('refreshInit', spaceCards);
     cleanups.push(() => {
-      ScrollTrigger.removeEventListener('refreshInit', spaceFigures);
+      ScrollTrigger.removeEventListener('refreshInit', spaceCards);
+      document.querySelector<HTMLElement>('.product-section')?.style.removeProperty('padding-bottom');
       document.querySelector<HTMLElement>('.counter-section')?.style.removeProperty('padding-top');
     });
 
@@ -158,7 +164,7 @@ export default function HomeScripts() {
     const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const place = Number(sessionStorage.getItem('home-scroll'));
     sessionStorage.removeItem('home-scroll');
-    if (visit?.type === 'reload' && place > 0 && !window.location.hash) {
+    if (visit?.type === 'reload' && place > 0) {
       let touched = false; // never pull the page away from a visitor who has started scrolling
       const stop = () => (touched = true);
       const inputs = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;

@@ -1,7 +1,6 @@
 /**
  * All website text and data lives here (English).
  */
-import type { IconName } from '@/components/ui/Icon';
 
 export const site = {
   name: 'Al Futooh International Group',
@@ -47,33 +46,28 @@ export const intro = {
   title: 'One group. Many ways to keep your world moving.',
   text: 'Al Futooh International Group began in 2001 as a licensed distributor of Castrol lubricants. Today it is a family of businesses that care for vehicles, fuel them, and build for the region, always with quality products, fair pricing and consistent stock.',
   points: ['Licensed distributor of Castrol', 'Four trusted brands under one roof', 'Service across trucking, cars and marine'],
-  stats: [
-    { value: '25+', label: 'Years of trust' },
-    { value: '4', label: 'Featured brands' },
-    { value: '4', label: 'Subsidiaries' },
-  ],
 };
 
 export const brands = [
   {
-    slug: 'castrol', name: 'Castrol', tag: 'Engine oil', icon: 'drop' as IconName,
+    slug: 'castrol', name: 'Castrol', tag: 'Engine oil',
     short: 'Engine oils and lubricants for cars, trucks and marine engines.',
-    banner: 'banners/banner-2',
+    banner: 'banners/banner-2', bannerSize: { width: 1100, height: 325 },
   },
   {
-    slug: 'varta', name: 'Varta Battery', tag: 'Batteries', icon: 'bolt' as IconName,
+    slug: 'varta', name: 'Varta Battery', tag: 'Batteries',
     short: 'Long-lasting starter batteries for everyday and heavy use.',
-    banner: 'banners/banner-4',
+    banner: 'banners/banner-4', bannerSize: { width: 1100, height: 325 },
   },
   {
-    slug: 'nova', name: 'Nova', tag: 'Filters', icon: 'spray' as IconName,
+    slug: 'nova', name: 'Nova', tag: 'Filters',
     short: 'Automotive filters for cleaner running and engine care.',
-    banner: 'about/workshop',
+    banner: 'about/workshop', bannerSize: { width: 1100, height: 734 },
   },
   {
-    slug: 'firestone', name: 'Firestone', tag: 'Tyres', icon: 'tyre' as IconName,
+    slug: 'firestone', name: 'Firestone', tag: 'Tyres',
     short: 'Tyres built for grip, comfort and long mileage.',
-    banner: 'hero/parts',
+    banner: 'hero/parts', bannerSize: { width: 1920, height: 802 },
   },
 ];
 
@@ -161,12 +155,84 @@ export const partners = [
 ];
 
 /** Navbar. Every item points to a real page. */
-export const nav = [
+export type NavItem = { id: string; label: string; href: string; children?: { label: string; href: string }[] };
+
+export const nav: NavItem[] = [
   { id: 'home', label: 'Home', href: '/' },
-  { id: 'about', label: 'About Us', href: '/about' },
+  // About Us opens "Who We Are"; the menu under it leads to its pages
+  { id: 'about', label: 'About Us', href: '/about', children: [{ label: 'Who We Are', href: '/about' }, { label: 'Management', href: '/about/management' }] },
   { id: 'products', label: 'Products', href: '/products' },
   { id: 'subsidiaries', label: 'Subsidiaries', href: '/subsidiaries' },
-  { id: 'news', label: 'News', href: '/news' },
+  // Media opens the News page; the menu under it leads to News and Careers
+  { id: 'media', label: 'Media', href: '/news', children: [{ label: 'News', href: '/news' }, { label: 'Careers', href: '/careers' }] },
   { id: 'partners', label: 'Our Partners', href: '/partners' },
   { id: 'contact', label: 'Contact Us', href: '/contact' },
+];
+
+/**
+ * The people on the Management page, from the group's old website (alfig.com), with the messages shortened.
+ * photo: a picture under public/images without ".webp", for example 'management/barrak-al-asfour' (a portrait,
+ * 4 wide by 5 high). While it is empty, a monogram of the person's initials is shown instead.
+ * message: leave empty to show only the name and role.
+ */
+export const management = [
+  {
+    slug: 'barrak-al-asfour', name: 'Mr. Barrak Al-Asfour', role: 'Chairman & CEO', initials: 'BA', photo: '',
+    message: [
+      'It gives me great pleasure to welcome you to our website. As CEO, I am proud to lead this dynamic and fast-growing company.',
+      'Our success rests on three things: a bright vision, far-sighted goals and serving our customers with the very best lubricant solutions, day in and day out. None of it would be possible without the skill of our management, the dedication of our staff and the trust of our customers.',
+      'We will keep growing by expanding our services and areas of operation, while further developing our existing lines of business.',
+    ],
+  },
+  {
+    slug: 'abdul-mihsen-ba-al-asfour', name: 'Mr. Abdul Mihsen Ba Al-Asfour', role: 'General Manager', initials: 'AB', photo: '',
+    message: [
+      'The success of any organisation is defined by the momentum it sets in the market, the goals it sets for itself and the satisfaction of its customers. Today, Al Futooh International Group has succeeded on all of these, thanks to the vision and guidance of our CEO.',
+      'As the leading distributor of Castrol lubricants, with Health Quest, Auto Quest and Technobat beside it, our products and services touch the lives of thousands of people. Thank you for your continued support.',
+    ],
+  },
+  { slug: 'adel-ammar', name: 'Adel Ammar', role: 'General Manager – Sales', initials: 'AA', photo: '', message: [] as string[] },
+];
+
+export type Job = {
+  slug: string;
+  title: string;
+  /** e.g. "Sales" */
+  department: string;
+  /** e.g. "Al Shuwaikh, Kuwait" */
+  location: string;
+  /** e.g. "Full time" */
+  type: string;
+  /** one or two sentences about the job */
+  summary: string;
+  /** optional list of what the person needs */
+  requirements?: string[];
+};
+
+/**
+ * Job vacancies shown on the Careers page. To post a vacancy, add one here, for example:
+ *   { slug: 'sales-executive', title: 'Sales Executive', department: 'Sales', location: 'Al Shuwaikh, Kuwait', type: 'Full time',
+ *     summary: 'Looking after customers and orders.', requirements: ['2 years of experience', 'Good English'] },
+ * It then appears as a card, and in the "Position" list of the application form. While the list is empty the page
+ * says there are no openings and still takes general applications.
+ */
+export const jobs: Job[] = [
+  {
+    slug: 'automotive-sales-executive',
+    title: 'Automotive Sales Executive',
+    department: 'Auto Quest',
+    location: 'Kuwait',
+    type: 'Full time',
+    summary: 'Help customers choose the right lubricants and automotive products, build lasting relationships with workshops and dealers, and reach monthly sales targets.',
+    requirements: ['2 or more years of sales experience, ideally in automotive', 'Good spoken English; Arabic is an advantage', 'Valid Kuwait driving licence'],
+  },
+  {
+    slug: 'warehouse-supervisor',
+    title: 'Warehouse Supervisor',
+    department: 'Operations',
+    location: 'Kuwait',
+    type: 'Full time',
+    summary: 'Lead the daily work of our warehouse team, keep stock records accurate and make sure orders are packed and sent on time.',
+    requirements: ['3 or more years in a warehouse or logistics role', 'Experience with stock control software', 'Able to lead and train a small team'],
+  },
 ];

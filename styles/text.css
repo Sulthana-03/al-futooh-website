@@ -4,13 +4,17 @@
  * Words are never split with a hyphen at the end of a line.
  */
 @media (min-width: 768px) {
-  .ref .about-text,        /* home: company introduction */
+  .ref .about-text { text-align: justify; } /* home: company introduction */
+}
+
+/* narrower columns leave wide gaps on tablets, so these are justified on large screens only */
+@media (min-width: 1200px) {
   .split p,                /* about and product pages: text beside a picture */
   .article__body p:not(.article__meta) { text-align: justify; }
 }
 
-/* mission and vision sit side by side: too narrow to justify below laptop width */
-@media (min-width: 1024px) {
+/* mission and vision sit side by side: too narrow to justify below large screens */
+@media (min-width: 1200px) {
   .purpose__pair p { text-align: justify; }
 }
 

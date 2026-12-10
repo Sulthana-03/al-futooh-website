@@ -44,11 +44,12 @@ export default function Footer() {
               <div className={column} {...wow('.05s')}>
                 <div className="footer-widget-items">
                   <div className="widget-head">
-                    <h3>Useful Links</h3>
+                    <h2>Useful Links</h2>
                   </div>
                   <ul className="list-area">
                     {nav
                       .filter((n) => n.id !== 'home')
+                      .flatMap((n) => [n, ...(n.children ?? []).filter((c) => c.href !== n.href).map((c) => ({ id: c.href, label: c.label, href: c.href }))])
                       .map((n) => (
                         <li key={n.id}>
                           <Link href={n.href}>
@@ -63,7 +64,7 @@ export default function Footer() {
               <div className={column} {...wow('.1s')}>
                 <div className="footer-widget-items">
                   <div className="widget-head">
-                    <h3>Contact Us</h3>
+                    <h2>Contact Us</h2>
                   </div>
                   <div className="footer-info-area">
                     <div className="footer-info-top">
@@ -72,7 +73,7 @@ export default function Footer() {
                           <img src="/images/home/icon-support.svg" alt="" />
                         </div>
                         <div className="content">
-                          <h5 className="info-title">Get in Touch</h5>
+                          <h3 className="info-title">Get in Touch</h3>
                           <p>
                             <a href={`tel:${site.phones[0].tel}`}>
                               <bdi dir="ltr">+965 24818180</bdi>
@@ -88,7 +89,7 @@ export default function Footer() {
                           <img src="/images/home/icon-pin.svg" alt="" />
                         </div>
                         <div className="content">
-                          <h2 className="info-title">Our Location:</h2>
+                          <h3 className="info-title info-title--second">Our Location:</h3>
                           <p>{site.address}</p>
                         </div>
                       </div>
@@ -100,7 +101,7 @@ export default function Footer() {
               <div className={column} {...wow('.15s')}>
                 <div className="footer-widget-items">
                   <div className="footer-form-items">
-                    <h3 className="subscribe-text">Location</h3>
+                    <h2 className="subscribe-text">Location</h2>
                     <iframe title="Map showing our office" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
                   </div>
                 </div>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
-import { nav, site } from '@/lib/content';
+import { nav, site, type NavItem } from '@/lib/content';
 import { social } from '@/lib/home-content';
 
 /** The company introduction as written in the approved design. */
@@ -16,7 +16,7 @@ type Props = { open: boolean; path: string; onClose: () => void };
  * Large screens see the introduction; smaller screens see the menu in its place.
  */
 export default function Drawer({ open, path, onClose }: Props) {
-  const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+  const isActive = (item: NavItem) => (item.href === '/' ? path === '/' : [item.href, ...(item.children ?? []).map((child) => child.href)].some((href) => path.startsWith(href)));
 
   return (
     <>
@@ -24,7 +24,7 @@ export default function Drawer({ open, path, onClose }: Props) {
       <aside className={`drawer${open ? ' is-open' : ''}`} id="drawer" aria-label="Menu and contact details" inert={!open}>
         <div className="drawer__top">
           <Link href="/" onClick={onClose}>
-            <img src="/images/home/logo-white.svg" alt={site.name} />
+            <img src="/images/home/logo-white.svg" width={413} height={65} alt={site.name} />
           </Link>
           <button type="button" className="drawer__close" aria-label="Close menu" onClick={onClose}>
             <Icon name="x" />
@@ -36,17 +36,28 @@ export default function Drawer({ open, path, onClose }: Props) {
         <nav className="drawer__nav" aria-label="Menu">
           <ul>
             {nav.map((item) => (
-              <li key={item.id} className="drawer__row">
-                <Link href={item.href} className={isActive(item.href) ? 'is-active' : undefined} onClick={onClose}>
+              <li key={item.id} className={`drawer__row${item.children ? ' drawer__row--group' : ''}`}>
+                <Link href={item.href} className={isActive(item) ? 'is-active' : undefined} onClick={onClose}>
                   {item.label}
                 </Link>
+                {item.children && (
+                  <ul className="drawer__sub">
+                    {item.children.map((child) => (
+                      <li key={child.href + child.label}>
+                        <Link href={child.href} className={path === child.href ? 'is-active' : undefined} onClick={onClose}>
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="drawer__contact">
-          <h2>Contact Info</h2>
+          <p className="drawer__title">Contact Info</p>
           <div>
             <span>Phone</span>
             {site.phones.map((p) => (
@@ -66,7 +77,7 @@ export default function Drawer({ open, path, onClose }: Props) {
         </div>
 
         <div className="drawer__social">
-          <h2>Follow us:</h2>
+          <p className="drawer__title">Follow us:</p>
           <ul>
             {social.map((s) => (
               <li key={s.name}>

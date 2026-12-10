@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata('About Us', 'Learn about Al Futoo
 export default function AboutPage() {
   return (
     <>
-      <PageBanner title="About Us" image="about/kuwait" />
+      <PageBanner title="Who We Are" image="about/kuwait" parents={[{ label: 'About Us', href: '/about' }]} />
       <section className="section">
         <div className="wrap rows">
           <SplitRow

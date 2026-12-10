@@ -31,9 +31,9 @@ export default async function NewsArticlePage({ params }: Props) {
   return (
     <>
       <PageBanner title="News and Events" image="news/show" heading={false} />
-      <article className="section" id="article">
+      <article className="section">
         <div className="wrap article">
-          <figure className="article__picture">
+          <figure className="article__picture" id="article">
             <Image src={`/images/${item.image}.webp`} width={item.width} height={item.height} alt={item.title} loading="eager" style={{ objectPosition: item.focus }} />
           </figure>
           <div className="article__body">

@@ -65,7 +65,8 @@ export default async function ProductPage({ params }: Props) {
               eager
               image={{ src: productImage(brand.slug, item.slug), width: 800, height: 679, alt: item.name }}
               title={item.name}
-              paragraphs={[item.short, ...(item.kind ? [`Type: ${item.kind}`] : []), ...(item.features ? ['Key features:'] : [])]}
+              paragraphs={[item.short, ...(item.kind ? [`Type: ${item.kind}`] : [])]}
+              pointsTitle="Key features:"
               points={item.features}
             >
               <Link className="btn btn--solid" href="/contact#enquiry">

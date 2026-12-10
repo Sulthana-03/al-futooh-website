@@ -3,13 +3,13 @@ import type { Metadata } from 'next';
 import { site } from './content';
 
 /** Picture shown when a link to the website is shared. */
-const shareImage = '/images/home/hero-1.webp';
+const shareImage = { url: '/images/home/hero-1.webp', width: 1920, height: 1050, alt: site.name };
 
 /**
  * Title, description, canonical address and link preview of one page.
  * `path` is the page's own address, such as "/about".
  */
-export const pageMetadata = (title: string, description: string, path: string): Metadata => {
+export const pageMetadata = (title: string, description: string, path: string, image = shareImage): Metadata => {
   // the home page passes no title
   // search engines show about 60 characters, so a long article title is shown without the company name after it
   const withName = `${title} | ${site.name}`;
@@ -18,8 +18,8 @@ export const pageMetadata = (title: string, description: string, path: string): 
     title: fullTitle,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', locale: 'en', siteName: site.name, url: path, title: fullTitle, description, images: [shareImage] },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [shareImage] },
+    openGraph: { type: 'website', locale: 'en', siteName: site.name, url: path, title: fullTitle, description, images: [image] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
   };
 };
 

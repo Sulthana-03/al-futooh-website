@@ -13,6 +13,7 @@ export default function ProductsPage() {
       <PageBanner title="Products" image="hero/parts" />
       <section className="section">
         <div className="wrap">
+          <h2 className="sr-only">Our brands</h2>
           <BrandCards />
         </div>
       </section>

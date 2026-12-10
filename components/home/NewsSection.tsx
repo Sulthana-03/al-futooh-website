@@ -17,7 +17,7 @@ export default function NewsSection() {
                 <div className="news-box-items">
                   <img src={`/images/home/${story.image}.webp`} fetchPriority="low" alt="" />
                   <div className="post-date">
-                    <h3 className="date">{stories.date.day}</h3>
+                    <span className="date">{stories.date.day}</span>
                     <p>{stories.date.month}</p>
                   </div>
                   <div className="content">
@@ -29,7 +29,7 @@ export default function NewsSection() {
                 <div className="news-hover-box-items">
                   <div className="post-date d-flex align-items-center justify-content-center">
                     <div className="date-items">
-                      <h3 className="date">{stories.date.day}</h3>
+                      <span className="date">{stories.date.day}</span>
                       <p>{stories.date.month}</p>
                     </div>
                   </div>

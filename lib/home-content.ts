@@ -33,11 +33,11 @@ export const company = {
   promise: 'Delivers quality automotive products and reliable solutions through trusted brands like Castrol, VARTA Battery, Nova and Firestone. Committed to quality, performance and customer satisfaction.',
 };
 
-export const services = {
+export const products = {
   eyebrow: 'Our Products',
   title: ['Trusted Brands for', 'Every Vehicle Need'],
   customers: 'We have 40k+ customers worldwide',
-  items: [
+  brands: [
     {
       name: 'Castrol', slug: 'castrol', image: 'brand-castrol',
       text: 'Delivering advanced lubricant solutions designed to protect engines, enhance performance and ensure reliable operation across diverse automotive applications.',
@@ -72,7 +72,7 @@ export const video = { id: 'hCZBdYAgYgY', image: 'video' };
 
 export const divisions = {
   eyebrow: 'Our Subsidiaries',
-  title: 'Subsidiaries',
+  title: ['Four Businesses,', 'One Trusted Group'],
   text: 'Through our diverse business divisions, we deliver quality products and services across automotive, food, construction and related sectors, creating value through trusted partnerships and customer commitment.',
   button: 'Explore Subsidiaries',
   items: [

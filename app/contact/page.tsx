@@ -24,7 +24,7 @@ export default function ContactPage() {
                   <Icon name="pin" />
                 </span>
                 <div>
-                  <b>Address</b>
+                  <h3 className="contact__label">Address</h3>
                   <p>{site.address}</p>
                 </div>
               </li>
@@ -33,7 +33,7 @@ export default function ContactPage() {
                   <Icon name="phone" />
                 </span>
                 <div>
-                  <b>Phone</b>
+                  <h3 className="contact__label">Phone</h3>
                   {site.phones.map((p) => (
                     <p key={p.tel}>
                       <a href={`tel:${p.tel}`}>
@@ -48,7 +48,7 @@ export default function ContactPage() {
                   <Icon name="mail" />
                 </span>
                 <div>
-                  <b>Email</b>
+                  <h3 className="contact__label">Email</h3>
                   {Object.values(site.emails).map((e) => (
                     <p key={e}>
                       <a href={`mailto:${e}`}>{e}</a>
@@ -61,7 +61,7 @@ export default function ContactPage() {
                   <Icon name="wa" />
                 </span>
                 <div>
-                  <b>WhatsApp</b>
+                  <h3 className="contact__label">WhatsApp</h3>
                   <p>
                     <a href={site.whatsapp} target="_blank" rel="noopener">
                       Chat with our team

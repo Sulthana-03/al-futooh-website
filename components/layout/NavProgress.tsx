@@ -24,7 +24,12 @@ export default function NavProgress() {
   const target = useRef('');
   const clicked = useRef(false); // the visit started with a tap on a link (not the Back button)
   const jump = (hash: string) => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+  const opened = useRef(''); // the address this visit started on
   useLayoutEffect(() => {
+    opened.current ||= pathname;
+    // after a refresh the browser puts the page back where it was, so the section in the address is left alone
+    const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (!clicked.current && visit?.type === 'reload' && opened.current === pathname) return;
     const hash = target.current || window.location.hash;
     const byLink = clicked.current;
     target.current = '';
@@ -50,6 +55,13 @@ export default function NavProgress() {
         else show();
       };
       frame = requestAnimationFrame(wait);
+    } else if (hash) {
+      // the router puts the new page at its top just after it appears, so wait until then to move to the section,
+      // keeping the page out of sight meanwhile: the top of the page is never seen
+      root.style.visibility = 'hidden';
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(show);
+      });
     } else show();
     return () => {
       cancelAnimationFrame(frame);
@@ -82,7 +94,7 @@ export default function NavProgress() {
         return;
       }
 
-      // a news article opens at the article itself, not at the banner above it
+      // a news article opens with its picture just under the menu bar, not at the empty space above it
       target.current = url.hash || (url.pathname.startsWith('/news/') ? '#article' : '');
       clicked.current = true;
       setBusy(true);

@@ -13,7 +13,9 @@ export default function SubsidiarySection() {
             <SubTitle light className="sub-title text-white justify-content-center justify-content-xl-start">
               {divisions.eyebrow}
             </SubTitle>
-            <h2 className="text-white split-title">{divisions.title}</h2>
+            <h2 className="text-white split-title">
+              {divisions.title[0]} <br /> {divisions.title[1]}
+            </h2>
           </div>
           <div className="right-content wow fadeInUp" {...wow('.3s')}>
             <p>{divisions.text}</p>
@@ -34,7 +36,7 @@ export default function SubsidiarySection() {
                   </Link>
                   <div className="content">
                     <div className="icon">
-                      <img src="/images/home/icon-deal.svg" alt="" />
+                      <img src="/images/home/icon-deal.svg" width={72} height={80} alt="" />
                     </div>
                     <h3>
                       <Link href={href}>{d.name}</Link>
