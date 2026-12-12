@@ -88,8 +88,8 @@ export default function NavProgress() {
         window.setTimeout(() => {
           const smoother = document.documentElement.classList.contains('is-smooth') ? ScrollSmoother.get() : undefined;
           if (smoother) smoother.scrollTo(section ?? 0, true, section ? 'top 110px' : undefined);
-          else if (section) section.scrollIntoView();
-          else window.scrollTo({ top: 0 });
+          else if (section) section.scrollIntoView({ behavior: 'smooth' });
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
         }, 30);
         return;
       }

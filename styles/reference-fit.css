@@ -111,3 +111,15 @@ html:not([data-loaded]) .ref .hero-section-1 .marquee-group { animation-play-sta
   .ref .service-section-5.section-padding { padding-top: 75px; }
   .ref .service-section-5 .section-title-area { margin-bottom: 75px; }
 }
+
+/* footer: the link list is short, so it gets a narrower column and the contact details and the map get the room
+   (equal columns left a wide empty gap after "Useful Links"); less empty space above the bottom line */
+.ref .footer-widget-wrapper-1 { padding-bottom: 50px; }
+@media (max-width: 1199px) { .ref .footer-widget-wrapper-1 { padding-bottom: 45px; } }
+@media (max-width: 991px) { .ref .footer-widget-wrapper-1 { padding-bottom: 35px; } }
+@media (min-width: 992px) {
+  .ref .footer-widget-wrapper-1 > .row > :nth-child(1) { width: 24%; }
+  .ref .footer-widget-wrapper-1 > .row > :nth-child(2) { width: 17%; }
+  .ref .footer-widget-wrapper-1 > .row > :nth-child(3) { width: 27%; }
+  .ref .footer-widget-wrapper-1 > .row > :nth-child(4) { width: 32%; }
+}

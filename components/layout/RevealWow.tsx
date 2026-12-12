@@ -1,13 +1,18 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+import { createTraversalCheck } from '@/lib/traversal';
 
 /** What WOW.js does in the approved design: ".wow" elements fade up when they are scrolled into view. */
 export default function RevealWow() {
   const pathname = usePathname();
+  const backOrForward = useRef(createTraversalCheck());
 
   useEffect(() => {
+    // Back/Forward: the page was seen before, so show it as it was left, with nothing hidden to fade in
+    if (backOrForward.current()) return;
     const elements = [...document.querySelectorAll<HTMLElement>('.ref .wow')];
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {

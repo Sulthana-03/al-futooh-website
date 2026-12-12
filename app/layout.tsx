@@ -36,7 +36,7 @@ export const metadata: Metadata = { metadataBase: new URL(site.url), application
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={jakarta.variable}>
       <body>
         <RecordEarlyTaps />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
