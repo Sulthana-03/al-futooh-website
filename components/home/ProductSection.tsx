@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SubTitle, ThemeButton, wow } from './parts';
 import { products } from '@/lib/home-content';
+import { pictureSize } from '@/lib/picture-size';
 
 /** The four brand cards, which stack on top of each other while scrolling (HomeScripts). */
 export default function ProductSection() {
@@ -24,7 +25,7 @@ export default function ProductSection() {
         <div className="product-box-area product-wrap">
           {products.brands.map((brand, i) => {
             const href = `/products/${brand.slug}`;
-            const picture = <img src={`/images/brands/${brand.slug}.webp`} fetchPriority="low" alt={`${brand.name} products`} />;
+            const picture = <img src={`/images/brands/${brand.slug}.webp`} {...pictureSize(`/images/brands/${brand.slug}.webp`)} fetchPriority="low" alt={`${brand.name} products`} />;
             return (
               <div className="product-box-items product-panel" key={brand.slug}>
                 <div className="content">

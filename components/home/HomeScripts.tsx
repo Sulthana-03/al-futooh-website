@@ -8,6 +8,7 @@ import { SplitText } from 'gsap/SplitText';
 import Swiper from 'swiper';
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules';
 import { afterLoadingScreen } from '@/components/layout/Preloader';
+import { arrivedByHistory, placeOnArrival } from '@/lib/traversal';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 
@@ -91,8 +92,11 @@ export default function HomeScripts() {
     });
 
     /* ---------- titles and stacking cards ---------- */
+    // coming back with the Back/Forward button: the page was seen already, so its titles and numbers are shown as they
+    // were left, not hidden again to play their entrance (that showed up as a blank flash before the place came back)
+    const seen = arrivedByHistory();
     const context = gsap.context(() => {
-      document.querySelectorAll('.split-title').forEach((title) => {
+      document.querySelectorAll(seen ? 'none' : '.split-title').forEach((title) => {
         const parts = SplitText.create(title, { type: 'words,chars' }).chars;
         parts.forEach((p) => p.classList.add('char'));
         gsap.to(parts, { scrollTrigger: { trigger: title, start: 'top 96%', toggleActions: 'play none none none' }, duration: 0.4, clipPath: 'inset(0% 0% -15% 0%)', x: 0, opacity: 1, ease: 'power4.out', stagger: 0.012 });
@@ -100,7 +104,7 @@ export default function HomeScripts() {
 
       const media = gsap.matchMedia();
       media.add('(min-width: 1200px)', () => {
-        document.querySelectorAll('.tz-sub-tilte').forEach((el) => {
+        document.querySelectorAll(seen ? 'none' : '.tz-sub-tilte').forEach((el) => {
           const parts = SplitText.create(el, { type: 'lines,words,chars', linesClass: 'split-line' }).chars;
           gsap.set(parts, { opacity: 0, x: 7 });
           // plays by itself as soon as the label appears, instead of following the scroll position
@@ -164,7 +168,10 @@ export default function HomeScripts() {
     const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const place = Number(sessionStorage.getItem('home-scroll'));
     sessionStorage.removeItem('home-scroll');
-    if (visit?.type === 'reload' && place > 0) {
+    // Back/Forward: the browser puts the page back before the home page has its final height, so it can land short.
+    // The place it was left at (lib/traversal.ts) is set again here, once the page is built.
+    const back = placeOnArrival();
+    if (back > 0 || (visit?.type === 'reload' && place > 0)) {
       let touched = false; // never pull the page away from a visitor who has started scrolling
       const stop = () => (touched = true);
       const inputs = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
@@ -173,9 +180,10 @@ export default function HomeScripts() {
       let later = 0;
       const restore = () => {
         if (!alive || touched) return;
-        window.scrollTo({ top: place, behavior: 'instant' });
-        smoother?.scrollTop(place);
+        window.scrollTo({ top: back || place, behavior: 'instant' });
+        smoother?.scrollTop(back || place);
       };
+      if (back > 0) restore(); // at once: the page is already built, so there is no wrong place to be seen
       Promise.all([ready, loaded]).then(() => {
         restore();
         later = window.setTimeout(restore, 400);
@@ -215,7 +223,7 @@ export default function HomeScripts() {
         frames.push(requestAnimationFrame(tick));
       });
     });
-    document.querySelectorAll<HTMLElement>('.count:not([data-fixed])').forEach((el) => {
+    document.querySelectorAll<HTMLElement>(seen ? 'none' : '.count:not([data-fixed])').forEach((el) => {
       el.dataset.end ||= el.textContent ?? '0';
       counting.observe(el);
     });

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Fa, SubTitle, wow } from './parts';
 import { stories } from '@/lib/home-content';
+import { pictureSize } from '@/lib/picture-size';
 
 export default function NewsSection() {
   return (
@@ -15,7 +16,7 @@ export default function NewsSection() {
             <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" {...wow(`.${3 + i * 2}s`)} key={story.image}>
               <div className="news-box-main-area">
                 <div className="news-box-items">
-                  <img src={`/images/home/${story.image}.webp`} fetchPriority="low" alt="" />
+                  <img src={`/images/home/${story.image}.webp`} {...pictureSize(`/images/home/${story.image}.webp`)} fetchPriority="low" alt="" />
                   <div className="post-date">
                     <span className="date">{stories.date.day}</span>
                     <p>{stories.date.month}</p>

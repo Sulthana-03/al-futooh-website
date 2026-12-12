@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Fa, SubTitle, ThemeButton, wow } from './parts';
 import { divisions } from '@/lib/home-content';
+import { pictureSize } from '@/lib/picture-size';
 
 export default function SubsidiarySection() {
   // listed twice so the slider can loop without a gap
@@ -27,7 +28,7 @@ export default function SubsidiarySection() {
         <div className="swiper-wrapper">
           {slides.map((d, i) => {
             const href = `/subsidiaries#${d.slug}`;
-            const picture = <img src={`/images/home/sub-${d.slug}.webp`} fetchPriority="low" alt={d.name} />;
+            const picture = <img src={`/images/home/sub-${d.slug}.webp`} {...pictureSize(`/images/home/sub-${d.slug}.webp`)} fetchPriority="low" alt={d.name} />;
             return (
               <div className="swiper-slide" key={i}>
                 <div className="service-box-items-5">

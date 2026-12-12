@@ -1,20 +1,19 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
-import { createTraversalCheck } from '@/lib/traversal';
+import { arrivedByHistory } from '@/lib/traversal';
 
 const TARGETS = '.card, .split > *, .logos li, .cta, .contact > *, .leader';
 
 /** Lets sections rise gently into view as the visitor scrolls (see styles/motion.css). */
 export default function RevealOnScroll() {
   const pathname = usePathname();
-  const backOrForward = useRef(createTraversalCheck());
 
   useEffect(() => {
     // Back/Forward: the page was seen before, so show it as it was left, with nothing hidden to fade in
-    if (backOrForward.current()) return;
+    if (arrivedByHistory()) return;
     const timers: number[] = [];
     const observer = new IntersectionObserver(
       (entries) => {

@@ -1,23 +1,42 @@
 /**
- * Tells the scroll-reveal effects that the page being shown was reached with the browser's Back or Forward button.
- * Such a page was already seen, so nothing on it may be hidden again to fade in (that left blank white areas at
- * the restored scroll position). "popstate" fires before the new page is rendered, so the flag is ready in time.
+ * Remembers where each page was left, and whether the page now shown was reached with the browser's Back or Forward
+ * button. Such a page was already seen, so nothing on it may be hidden again to fade in, and a page that builds its own
+ * height with scripts (the home page) must be put back at its place once it is built, because the browser restores the
+ * place before that and can land short.
+ *
+ * Nothing here is used up when read, so it gives the same answer when an effect runs twice (React strict mode).
  */
-let count = 0;
-let landedOn = ''; // the page the Back/Forward button went to (a change of only the #section does not render a new page)
+const places = new Map<string, number>();
+let arrival: string | null = null; // the page reached by Back/Forward, until a link is clicked
+let landing = false; // from Back/Forward until the visitor does something: scroll events then come from the browser, not the visitor
+const here = () => `${window.location.pathname}${window.location.search}`;
+
 if (typeof window !== 'undefined') {
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!landing) places.set(here(), Math.round(window.scrollY));
+    },
+    { passive: true },
+  );
   window.addEventListener('popstate', () => {
-    count++;
-    landedOn = window.location.pathname;
+    arrival = here();
+    landing = true;
   });
+  (['wheel', 'touchstart', 'keydown', 'mousedown'] as const).forEach((type) => window.addEventListener(type, () => (landing = false), { passive: true, capture: true }));
+  // a link is about to be followed: note where this page is left, and it is no longer an arrival by Back/Forward
+  document.addEventListener(
+    'click',
+    () => {
+      places.set(here(), Math.round(window.scrollY));
+      arrival = null;
+    },
+    true,
+  );
 }
 
-/** Returns a function that is true once for each Back/Forward navigation, per caller (each effect asks separately). */
-export function createTraversalCheck() {
-  let seen = count;
-  return () => {
-    const traversed = count !== seen && landedOn === window.location.pathname;
-    seen = count;
-    return traversed;
-  };
-}
+/** True while the page shown was reached with the Back or Forward button. */
+export const arrivedByHistory = () => arrival === here();
+
+/** The place the page being shown was left at, when it was reached with Back/Forward (otherwise 0). */
+export const placeOnArrival = () => (arrival === here() ? (places.get(here()) ?? 0) : 0);
